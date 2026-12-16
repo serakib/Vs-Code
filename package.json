@@ -1,18 +1,1 @@
-{
-  "name": "personal-vscode-workspace",
-  "private": true,
-  "version": "1.0.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
-  },
-  "dependencies": {
-    "gsap": "^3.14.2",
-    "three": "^0.182.0"
-  },
-  "devDependencies": {
-    "vite": "^7.2.2"
-  }
-}
+{"name":"serakib-vscode-workspace","private":true,"version":"2.0.0","type":"module","scripts":{"dev":"vite --host 0.0.0.0","build":"vite build","preview":"vite preview --host 0.0.0.0"},"dependencies":{"monaco-editor":"^0.55.1"},"devDependencies":{"vite":"^7.2.2"}}
