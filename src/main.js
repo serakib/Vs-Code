@@ -129,7 +129,7 @@ document.querySelectorAll('.menu button').forEach(btn=>btn.addEventListener('cli
  else if(label==='File'){palette(false);}
  else if(label==='Edit'||label==='Selection'||label==='Go'||label==='Run'||label==='Help'){palette(false);}
 }));
-document.querySelector('#panel header').insertAdjacentHTML('beforeend','<button id="maximize-panel" title="Maximize Panel">⌃</button>');
+
 document.querySelector('#maximize-panel').addEventListener('click',()=>{layoutState.panelMax=!layoutState.panelMax;syncLayout();});
 document.querySelector('#side-content').addEventListener('contextmenu',e=>{if(e.target.closest('[data-file]')||e.target.closest('[data-folder]'))return;e.preventDefault();layoutMenu.style.left=e.clientX+'px';layoutMenu.style.top=e.clientY+'px';layoutMenu.classList.remove('hidden');});
 syncLayout();
@@ -138,3 +138,5 @@ syncLayout();
 secondary.querySelector('[data-layout="secondary-close"]').addEventListener('click',()=>{layoutState.secondary=false;syncLayout();});
 
 document.querySelectorAll('[data-title-action]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.titleAction==='sidebar')$('#sidebar').classList.toggle('hidden');if(b.dataset.titleAction==='panel')$('#panel').classList.toggle('hidden');}));
+
+document.querySelectorAll('.titlebar [data-layout="secondary"]').forEach(b=>b.addEventListener('click',()=>{layoutState.secondary=!layoutState.secondary;syncLayout();}));
