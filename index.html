@@ -582,7 +582,7 @@
             <div id="tabs-container" class="flex items-center h-full overflow-x-auto no-scrollbar"></div>
 
             <!-- Editor Right Action Buttons -->
-            <div class="flex items-center gap-1 px-2 shrink-0 h-full border-l vsc-border">
+            <div class="flex items-center gap-1 px-2 shrink-0 h-full border-l vsc-border"><button id="editor-preview-tab" onclick="setEditorView('preview')" class="px-2 py-1 text-xs">Preview</button><button id="editor-code-tab" onclick="setEditorView('code')" class="px-2 py-1 text-xs">Code</button>
               <button onclick="togglePreviewModal(true)" class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#0078d4]/20 hover:bg-[#0078d4] text-[#3794ff] hover:text-white text-[11.5px] font-medium transition" title="Open Live Portfolio Preview (F5)">
                 <svg class="w-3 h-3" viewBox="0 0 16 16" fill="currentColor"><path d="M4 3l9 5-9 5V3z"/></svg>
                 <span>Live Preview</span>
@@ -608,7 +608,7 @@
 
           <!-- Code Editor + Interactive Minimap -->
           <div class="flex-1 flex min-h-0 relative overflow-hidden">
-            <div id="code-editor-container" class="hidden code-area flex-1 overflow-y-auto overflow-x-auto py-2 font-code"></div>
+            <div id="file-preview-container" class="flex-1 min-w-0 overflow-y-auto p-5"></div><div id="code-editor-container" class="hidden code-area flex-1 overflow-y-auto overflow-x-auto py-2 font-code"></div>
 
             <!-- Interactive Minimap -->
             <div id="minimap" onclick="scrollFromMinimap(event)" class="hidden lg:block w-[82px] vsc-editor border-l border-[#2b2b2b]/50 p-1.5 overflow-hidden select-none opacity-80 shrink-0 cursor-pointer relative">
@@ -1451,6 +1451,31 @@ Welcome to my interactive developer workspace!
       }).join('');
     }
 
+    let activeEditorView = 'preview';
+    function setEditorView(view) {
+      activeEditorView = view;
+      document.getElementById('file-preview-container').classList.toggle('hidden', view !== 'preview');
+      document.getElementById('code-editor-container').classList.toggle('hidden', view !== 'code');
+      document.getElementById('minimap').classList.toggle('hidden', view !== 'code');
+      document.getElementById('editor-preview-tab').classList.toggle('bg-[#094771]', view === 'preview');
+      document.getElementById('editor-code-tab').classList.toggle('bg-[#094771]', view === 'code');
+      if (view === 'preview') renderFilePreview();
+    }
+    function renderFilePreview() {
+      const file = FILES[activeFile];
+      const box = document.getElementById('file-preview-container');
+      if (!file || !box) return;
+      const name = activeFile.split('/').pop();
+      const panel = 'max-w-3xl mx-auto rounded-xl border border-[#343434] bg-[#1e1e1e] p-6 text-[#dedede]';
+      let content = '<h2 class="text-2xl font-semibold text-white mb-3">' + escapeHtml(name) + '</h2><p class="text-[#aaa]">' + escapeHtml(file.lang) + ' file preview.</p>';
+      if (name.endsWith('.md')) content = '<article class="leading-7">' + escapeHtml(file.content).replace(/^# (.+)$/gm,'<h1 class="text-3xl font-bold my-4">$1</h1>').replace(/^## (.+)$/gm,'<h2 class="text-2xl font-semibold my-3">$1</h2>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>') + '</article>';
+      else if (name.endsWith('.json')) { try { content = '<pre class="whitespace-pre-wrap">' + escapeHtml(JSON.stringify(JSON.parse(file.content), null, 2)) + '</pre>'; } catch(e) { content += '<p>Invalid JSON data.</p>'; } }
+      else if (name.endsWith('.html') || name.endsWith('.htm')) content = '<iframe title="HTML preview" sandbox="" class="w-full min-h-[500px] bg-white" srcdoc="' + escapeHtml(file.content) + '"></iframe>';
+      else if (name.endsWith('.php')) content += '<p class="mt-4">Server-rendered PHP preview. Dynamic output requires a PHP runtime.</p>';
+      else if (name.endsWith('.js')) content += '<p class="mt-4">JavaScript application logic. Live output requires its project runtime.</p>';
+      else if (name.endsWith('.css')) content += '<div class="mt-4 rounded bg-[#252526] p-5"><h3 class="text-xl">Style preview</h3><button class="mt-3 rounded bg-[#0078d4] px-4 py-2 text-white">Example</button></div>';
+      box.innerHTML = '<div class="' + panel + '">' + content + '</div>';
+    }
     function renderEditor(jumpToLine = null) {
       const container = document.getElementById('code-editor-container');
       const minimap = document.getElementById('minimap-lines');
@@ -1468,6 +1493,8 @@ Welcome to my interactive developer workspace!
       }
 
       if (jumpToLine !== null) activeLineIndex = jumpToLine;
+      renderFilePreview();
+      setEditorView(activeEditorView);
       const lines = file.content.split('\n');
       document.title = `${activeFile.split('/').pop()} — rakib-hasan-portfolio — Visual Studio Code`;
       document.getElementById('status-lang').textContent = file.lang;
