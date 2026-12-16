@@ -1,2 +1,2284 @@
-<!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1e1e1e"><title>serakib — Workspace</title></head><body><div id="app"></div><script type="module" src="/src/main.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>about.php — rakib-hasan-portfolio — Visual Studio Code</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-titlebar: #181818;
+      --bg-activitybar: #181818;
+      --bg-sidebar: #181818;
+      --bg-editor: #1f1f1f;
+      --bg-tab-inactive: #181818;
+      --bg-tab-active: #1f1f1f;
+      --bg-panel: #181818;
+      --bg-statusbar: #181818;
+      --bg-input: #242424;
+      --bg-hover: #2a2d2e;
+      --bg-selection: #37373d;
+      --border-color: #2b2b2b;
+      --accent-blue: #0078d4;
+      --accent-hover: #026ec1;
+      --text-primary: #cccccc;
+      --text-bright: #ffffff;
+      --text-muted: #858585;
+      --line-highlight: #282828;
+      --editor-font-size: 13.5px;
+    }
+
+    /* Theme Overrides */
+    body.theme-monokai {
+      --bg-titlebar: #1e1f1c;
+      --bg-activitybar: #1e1f1c;
+      --bg-sidebar: #22231e;
+      --bg-editor: #272822;
+      --bg-tab-inactive: #1e1f1c;
+      --bg-tab-active: #272822;
+      --bg-panel: #1e1f1c;
+      --bg-statusbar: #414339;
+      --bg-input: #2d2e27;
+      --bg-hover: #34352d;
+      --bg-selection: #3e3d32;
+      --border-color: #34352d;
+      --accent-blue: #a6e22e;
+      --line-highlight: #32332b;
+    }
+    body.theme-github {
+      --bg-titlebar: #010409;
+      --bg-activitybar: #010409;
+      --bg-sidebar: #010409;
+      --bg-editor: #0d1117;
+      --bg-tab-inactive: #010409;
+      --bg-tab-active: #0d1117;
+      --bg-panel: #010409;
+      --bg-statusbar: #010409;
+      --bg-input: #161b22;
+      --bg-hover: #1f242c;
+      --bg-selection: #262c36;
+      --border-color: #30363d;
+      --accent-blue: #2f81f7;
+      --line-highlight: #161b22;
+    }
+    body.theme-dracula {
+      --bg-titlebar: #191a21;
+      --bg-activitybar: #191a21;
+      --bg-sidebar: #21222c;
+      --bg-editor: #282a36;
+      --bg-tab-inactive: #191a21;
+      --bg-tab-active: #282a36;
+      --bg-panel: #21222c;
+      --bg-statusbar: #191a21;
+      --bg-input: #343746;
+      --bg-hover: #343746;
+      --bg-selection: #44475a;
+      --border-color: #343746;
+      --accent-blue: #bd93f9;
+      --line-highlight: #313442;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-editor);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+    }
+
+    .font-code {
+      font-family: 'Fira Code', Consolas, 'Courier New', monospace;
+      font-variant-ligatures: contextual;
+    }
+
+    /* VS Code Thin Scrollbars */
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(121, 121, 121, 0.32); }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 100, 100, 0.58); }
+    ::-webkit-scrollbar-corner { background: transparent; }
+
+    /* Surfaces */
+    .vsc-titlebar { background-color: var(--bg-titlebar); border-color: var(--border-color); }
+    .vsc-activitybar { background-color: var(--bg-activitybar); border-color: var(--border-color); }
+    .vsc-sidebar { background-color: var(--bg-sidebar); border-color: var(--border-color); }
+    .vsc-editor { background-color: var(--bg-editor); border-color: var(--border-color); }
+    .vsc-panel { background-color: var(--bg-panel); border-color: var(--border-color); }
+    .vsc-statusbar { background-color: var(--bg-statusbar); border-color: var(--border-color); }
+    .vsc-border { border-color: var(--border-color); }
+    .vsc-input { background-color: var(--bg-input); border-color: var(--border-color); }
+    .vsc-hover:hover { background-color: var(--bg-hover); }
+
+    /* Activity Bar Indicator */
+    .activity-item {
+      position: relative;
+      color: var(--text-muted);
+      transition: color 0.1s ease;
+    }
+    .activity-item:hover, .activity-item.active {
+      color: var(--text-bright);
+    }
+    .activity-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background-color: var(--accent-blue);
+    }
+
+    /* Tabs */
+    .editor-tab {
+      background-color: var(--bg-tab-inactive);
+      border-right: 1px solid var(--border-color);
+      color: #969696;
+      position: relative;
+    }
+    .editor-tab:hover { background-color: var(--bg-editor); }
+    .editor-tab.active {
+      background-color: var(--bg-tab-active);
+      color: var(--text-bright);
+    }
+    .editor-tab.active::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      background-color: var(--accent-blue);
+    }
+    .editor-tab .close-btn { opacity: 0; border-radius: 4px; }
+    .editor-tab:hover .close-btn,
+    .editor-tab.active .close-btn,
+    .editor-tab.dirty .close-btn { opacity: 1; }
+    .editor-tab .close-btn:hover { background-color: rgba(255, 255, 255, 0.14); }
+
+    /* Syntax Highlighting (Dark Modern) */
+    .tok-keyword { color: #569cd6; }
+    .tok-control { color: #c586c0; }
+    .tok-string { color: #ce9178; }
+    .tok-number { color: #b5cea8; }
+    .tok-comment { color: #6a9955; font-style: italic; }
+    .tok-variable { color: #9cdcfe; }
+    .tok-property { color: #9cdcfe; }
+    .tok-function { color: #dcdcaa; }
+    .tok-class { color: #4ec9b0; }
+    .tok-operator { color: #d4d4d4; }
+    .tok-tag { color: #569cd6; }
+    .tok-attr { color: #9cdcfe; }
+    .tok-link { color: #4fc1ff; text-decoration: underline; cursor: pointer; }
+    .find-match { background-color: rgba(234, 92, 0, 0.45); border: 1px solid #ea5c00; border-radius: 2px; }
+
+    /* Editor Lines */
+    .code-area {
+      font-size: var(--editor-font-size);
+    }
+    .code-area.word-wrap .code-content {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .code-line {
+      display: flex;
+      min-height: 1.55em;
+      line-height: 1.55em;
+      padding-right: 16px;
+    }
+    .code-line:hover { background-color: rgba(255, 255, 255, 0.025); }
+    .code-line.active-line { background-color: var(--line-highlight); }
+    .line-num {
+      width: 52px;
+      min-width: 52px;
+      text-align: right;
+      padding-right: 16px;
+      color: #6e7681;
+      font-size: 0.92em;
+      user-select: none;
+    }
+    .code-line.active-line .line-num { color: var(--text-primary); }
+    .code-content {
+      flex: 1;
+      white-space: pre;
+      user-select: text;
+      outline: none;
+    }
+
+    /* Resizers */
+    .resizer-v {
+      width: 4px;
+      cursor: col-resize;
+      background: transparent;
+      transition: background 0.15s;
+      z-index: 25;
+      flex-shrink: 0;
+    }
+    .resizer-v:hover, .resizer-v.dragging { background: var(--accent-blue); }
+
+    .resizer-h {
+      height: 4px;
+      cursor: row-resize;
+      background: transparent;
+      transition: background 0.15s;
+      z-index: 25;
+      flex-shrink: 0;
+    }
+    .resizer-h:hover, .resizer-h.dragging { background: var(--accent-blue); }
+
+    /* Dropdown Menu */
+    .vsc-menu-dropdown {
+      background-color: #252526;
+      border: 1px solid #3c3c3c;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    }
+    .vsc-menu-item:hover {
+      background-color: #04395e;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="flex flex-col h-screen w-screen overflow-hidden select-none">
+
+  <!-- ==================== 1. TOP TITLE BAR (35px) ==================== -->
+  <header class="h-[35px] vsc-titlebar border-b flex items-center justify-between px-2.5 text-[12px] text-[#cccccc] shrink-0 z-40 relative">
+    <!-- Left: VS Code Icon + Interactive Menu Bar -->
+    <div class="flex items-center gap-1.5 min-w-0">
+      <svg class="w-4 h-4 shrink-0 text-[#0078d4] mr-1" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.583 2.003a1.5 1.5 0 0 0-1.016.395L8.21 9.974 4.55 7.213a1 1 0 0 0-1.272.075l-1.12 1.016a1 1 0 0 0-.004 1.477L5.2 12l-3.046 2.219a1 1 0 0 0 .004 1.477l1.12 1.016a1 1 0 0 0 1.272.075l3.66-2.761 8.357 7.576a1.5 1.5 0 0 0 1.653.26l3.383-1.622A1.5 1.5 0 0 0 22.5 18.89V5.11a1.5 1.5 0 0 0-.897-1.35l-3.383-1.622a1.5 1.5 0 0 0-.637-.135zM17.5 6.38v11.24L10.89 12 17.5 6.38z"/>
+      </svg>
+
+      <!-- Desktop Dropdown Menus -->
+      <nav id="top-menubar" class="hidden md:flex items-center gap-0.5 text-[#cccccc] relative">
+        <button data-menu="file" onclick="toggleTopMenu('file', this)" class="menu-trigger px-2 py-1 rounded vsc-hover transition">File</button>
+        <button data-menu="edit" onclick="toggleTopMenu('edit', this)" class="menu-trigger px-2 py-1 rounded vsc-hover transition">Edit</button>
+        <button data-menu="selection" onclick="toggleTopMenu('selection', this)" class="menu-trigger px-2 py-1 rounded vsc-hover transition">Selection</button>
+        <button data-menu="view" onclick="toggleTopMenu('view', this)" class="menu-trigger px-2 py-1 rounded vsc-hover transition">View</button>
+        <button data-menu="go" onclick="toggleTopMenu('go', this)" class="menu-trigger px-2 py-1 rounded vsc-hover transition">Go</button>
+        <button data-menu="run" onclick="toggleTopMenu('run', this)" class="menu-trigger px-2 py-1 rounded vsc-hover transition">Run</button>
+        <button data-menu="terminal" onclick="toggleTopMenu('terminal', this)" class="menu-trigger px-2 py-1 rounded vsc-hover transition">Terminal</button>
+        <button data-menu="help" onclick="toggleTopMenu('help', this)" class="menu-trigger px-2 py-1 rounded vsc-hover transition">Help</button>
+      </nav>
+    </div>
+
+    <!-- Center: Navigation Arrows + Command Center Search Bar -->
+    <div class="flex items-center gap-2 flex-1 max-w-[490px] mx-3">
+      <div class="hidden sm:flex items-center gap-0.5 text-[#858585]">
+        <button id="nav-back-btn" onclick="navigateHistory(-1)" title="Go Back (Alt+Left)" class="p-1 rounded vsc-hover hover:text-white disabled:opacity-35">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button id="nav-fwd-btn" onclick="navigateHistory(1)" title="Go Forward (Alt+Right)" class="p-1 rounded vsc-hover hover:text-white disabled:opacity-35">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <button onclick="openCommandPalette('')" class="flex-1 h-[24px] bg-[#242424] hover:bg-[#2b2b2b] border border-[#383838] rounded-[6px] px-3 flex items-center justify-center gap-2 text-[#cccccc] text-[12px] transition truncate">
+        <svg class="w-3.5 h-3.5 text-[#858585] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <span class="truncate">rakib-hasan-portfolio</span>
+        <span class="hidden lg:inline text-[10px] text-[#858585] bg-[#181818] px-1.5 rounded border border-[#333]">Ctrl+P</span>
+      </button>
+    </div>
+
+    <!-- Right: Layout Toggles (Primary Sidebar, Panel, Secondary AI Chat) & Window Controls -->
+    <div class="flex items-center gap-1">
+      <div class="flex items-center gap-0.5 mr-2 text-[#cccccc]">
+        <!-- Toggle Primary Side Bar -->
+        <button onclick="toggleSidebar()" title="Toggle Primary Side Bar (Ctrl+B)" class="p-1 rounded vsc-hover">
+          <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M2 2h12v12H2V2zm1 1v10h3V3H3zm4 0v10h6V3H7z"/>
+          </svg>
+        </button>
+        <!-- Toggle Bottom Panel -->
+        <button onclick="toggleBottomPanel()" title="Toggle Panel (Ctrl+J)" class="p-1 rounded vsc-hover">
+          <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M2 2h12v12H2V2zm1 1v6h10V3H3zm0 7v3h10v-3H3z"/>
+          </svg>
+        </button>
+        <!-- Toggle Secondary Side Bar (AI Assistant) -->
+        <button onclick="toggleSecondarySidebar()" title="Toggle Secondary Side Bar (Copilot AI Chat)" class="p-1 rounded vsc-hover text-[#9cdcfe]">
+          <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M2 2h12v12H2V2zm1 1v10h6V3H3zm7 0v10h3V3h-3z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Windows Caption Controls -->
+      <div class="hidden sm:flex items-center h-[35px] -mr-2.5">
+        <button onclick="showToast('Minimized window state simulated.')" class="w-[42px] h-full flex items-center justify-center hover:bg-[#2b2b2b] text-[#cccccc]" title="Minimize">
+          <svg class="w-3 h-3" viewBox="0 0 16 16" fill="currentColor"><path d="M3 8h10v1H3z"/></svg>
+        </button>
+        <button onclick="toggleFullscreen()" class="w-[42px] h-full flex items-center justify-center hover:bg-[#2b2b2b] text-[#cccccc]" title="Maximize / Restore">
+          <svg class="w-3 h-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3.5" y="3.5" width="9" height="9"/></svg>
+        </button>
+        <button onclick="showToast('Workspace session active — Click Live Preview to view portfolio UI.')" class="w-[42px] h-full flex items-center justify-center hover:bg-[#e81123] hover:text-white text-[#cccccc] transition" title="Close">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 1 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Active Top Menu Dropdown Container -->
+    <div id="top-menu-dropdown" class="hidden fixed top-[34px] left-2 w-[245px] vsc-menu-dropdown rounded-[5px] py-1 text-[12.5px] text-[#cccccc] z-50"></div>
+  </header>
+
+  <!-- Hidden Native File Input for "File -> Open File" -->
+  <input type="file" id="native-file-opener" class="hidden" onchange="handleNativeFileOpen(event)" />
+
+  <!-- ==================== 2. MAIN WORKBENCH AREA ==================== -->
+  <div class="flex flex-1 min-h-0 w-full overflow-hidden">
+
+    <!-- A. ACTIVITY BAR (48px) -->
+    <aside class="w-[48px] vsc-activitybar border-r flex flex-col justify-between items-center shrink-0 z-30 relative">
+      <div class="w-full flex flex-col items-center">
+        <!-- Explorer -->
+        <button id="act-explorer" onclick="switchActivity('explorer')" class="activity-item active w-full h-[48px] flex items-center justify-center" title="Explorer (Ctrl+Shift+E)">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+          </svg>
+        </button>
+
+        <!-- Search -->
+        <button id="act-search" onclick="switchActivity('search')" class="activity-item w-full h-[48px] flex items-center justify-center" title="Search (Ctrl+Shift+F)">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+          </svg>
+        </button>
+
+        <!-- Source Control -->
+        <button id="act-git" onclick="switchActivity('git')" class="activity-item w-full h-[48px] flex items-center justify-center relative" title="Source Control (Ctrl+Shift+G)">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="18" cy="18" r="3"/>
+            <circle cx="6" cy="6" r="3"/>
+            <circle cx="6" cy="18" r="3"/>
+            <line x1="6" y1="9" x2="6" y2="15"/>
+            <path d="M18 15V9a3 3 0 0 0-3-3H9"/>
+          </svg>
+          <span id="git-badge-count" class="hidden absolute bottom-2 right-1.5 bg-[#0078d4] text-white text-[10px] font-semibold px-1.5 rounded-full leading-[15px]">0</span>
+        </button>
+
+        <!-- Run and Debug -->
+        <button id="act-debug" onclick="switchActivity('debug')" class="activity-item w-full h-[48px] flex items-center justify-center" title="Run and Debug (Ctrl+Shift+D)">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <polygon points="6 4 20 12 6 20 6 4"/>
+          </svg>
+        </button>
+
+        <!-- Extensions -->
+        <button id="act-extensions" onclick="switchActivity('extensions')" class="activity-item w-full h-[48px] flex items-center justify-center" title="Extensions (Ctrl+Shift+X)">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Bottom Activity Icons: Accounts & Settings Gear -->
+      <div class="w-full flex flex-col items-center pb-1">
+        <button onclick="togglePopover('account-popover', event)" class="activity-item w-full h-[48px] flex items-center justify-center" title="Accounts (MD.RAKIB HASAN)">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+        </button>
+        <button onclick="togglePopover('settings-popover', event)" class="activity-item w-full h-[48px] flex items-center justify-center" title="Manage (Settings & Themes)">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Accounts Popover -->
+    <div id="account-popover" onclick="event.stopPropagation()" class="hidden fixed left-[52px] bottom-14 w-[270px] vsc-menu-dropdown rounded-[5px] p-3 text-[12px] text-[#cccccc] z-50">
+      <div class="flex items-center gap-2.5 pb-2.5 border-b border-[#333]">
+        <div class="w-9 h-9 rounded-full bg-[#0078d4] text-white font-bold flex items-center justify-center text-sm">RH</div>
+        <div>
+          <div class="font-semibold text-white">MD.RAKIB HASAN</div>
+          <div class="text-[11px] text-[#858585]">mdrakibasfyia@gmail.com</div>
+        </div>
+      </div>
+      <div class="pt-2 space-y-1">
+        <div class="px-2 py-1 text-[11px] text-[#4ec9b0]">● Settings Sync is On</div>
+        <button onclick="openFile('src/about.php'); closePopovers()" class="w-full text-left px-2 py-1 rounded vsc-menu-item">Open Developer Profile (about.php)</button>
+        <button onclick="togglePreviewModal(true); closePopovers()" class="w-full text-left px-2 py-1 rounded vsc-menu-item">Open Live Portfolio Preview</button>
+      </div>
+    </div>
+
+    <!-- Settings Gear Popover -->
+    <div id="settings-popover" onclick="event.stopPropagation()" class="hidden fixed left-[52px] bottom-7 w-[255px] vsc-menu-dropdown rounded-[5px] py-1.5 text-[12.5px] text-[#cccccc] z-50">
+      <button onclick="openCommandPalette('>'); closePopovers()" class="w-full text-left px-3 py-1.5 vsc-menu-item flex justify-between">
+        <span>Command Palette...</span><span class="text-[#858585] text-[11px]">Ctrl+Shift+P</span>
+      </button>
+      <div class="border-t border-[#333] my-1"></div>
+      <div class="px-3 py-1 text-[10.5px] uppercase tracking-wider text-[#858585]">Color Theme</div>
+      <button onclick="setTheme('dark-modern')" class="w-full text-left px-3 py-1 vsc-menu-item">Dark Modern (Default)</button>
+      <button onclick="setTheme('github')" class="w-full text-left px-3 py-1 vsc-menu-item">GitHub Dark Default</button>
+      <button onclick="setTheme('monokai')" class="w-full text-left px-3 py-1 vsc-menu-item">Monokai Pro</button>
+      <button onclick="setTheme('dracula')" class="w-full text-left px-3 py-1 vsc-menu-item">Dracula Official</button>
+      <div class="border-t border-[#333] my-1"></div>
+      <button onclick="toggleWordWrap(); closePopovers()" class="w-full text-left px-3 py-1 vsc-menu-item flex justify-between">
+        <span>Toggle Word Wrap</span><span class="text-[#858585] text-[11px]">Alt+Z</span>
+      </button>
+      <button onclick="toggleMinimap(); closePopovers()" class="w-full text-left px-3 py-1 vsc-menu-item">Toggle Minimap</button>
+      <button onclick="changeFontSize(1)" class="w-full text-left px-3 py-1 vsc-menu-item">Editor Font Size +</button>
+      <button onclick="changeFontSize(-1)" class="w-full text-left px-3 py-1 vsc-menu-item">Editor Font Size -</button>
+    </div>
+
+    <!-- B. PRIMARY SIDE BAR (250px default) -->
+    <aside id="primary-sidebar" class="w-[250px] min-w-[180px] max-w-[460px] vsc-sidebar border-r flex flex-col justify-between shrink-0 overflow-hidden">
+
+      <!-- VIEW 1: EXPLORER -->
+      <div id="view-explorer" class="flex flex-col h-full justify-between">
+        <div class="flex flex-col min-h-0 flex-1">
+          <div class="h-[35px] px-4 flex items-center justify-between text-[11px] tracking-wider uppercase text-[#bbbbbb] shrink-0">
+            <span>Explorer</span>
+            <button onclick="openCommandPalette('')" title="More Actions..." class="p-1 rounded vsc-hover">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16"><circle cx="3" cy="8" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="13" cy="8" r="1.2"/></svg>
+            </button>
+          </div>
+
+          <!-- Workspace Header + Action Icons -->
+          <div class="flex-1 overflow-y-auto">
+            <div onclick="toggleFolder('workspace-tree', 'ws-chevron')" class="group flex items-center justify-between px-1.5 py-1 vsc-hover cursor-pointer text-[11px] font-bold tracking-wide text-[#cccccc]">
+              <div class="flex items-center gap-1 truncate">
+                <svg id="ws-chevron" class="w-3.5 h-3.5 transition-transform rotate-90 shrink-0" viewBox="0 0 16 16" fill="currentColor"><path d="M6 4l4 4-4 4V4z"/></svg>
+                <span class="truncate">RAKIB-HASAN-PORTFOLIO</span>
+              </div>
+              <div class="flex items-center gap-0.5 text-[#cccccc] opacity-80 group-hover:opacity-100 shrink-0">
+                <!-- New File Icon -->
+                <button onclick="event.stopPropagation(); triggerInlineCreate('file')" title="New File..." class="p-1 rounded hover:bg-[#383838]">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M9.5 1.1l3.4 3.5.1.4v2h-1V6H8V2H3v11h4v1H2.5l-.5-.5v-12l.5-.5h6.7l.3.1zM9 2v3h2.9L9 2zm4 14h-1v-3H9v-1h3V9h1v3h3v1h-3v3z"/></svg>
+                </button>
+                <!-- New Folder Icon -->
+                <button onclick="event.stopPropagation(); triggerInlineCreate('folder')" title="New Folder..." class="p-1 rounded hover:bg-[#383838]">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M14.5 3H7.71l-.85-.85L6.51 2h-5l-.5.5v11l.5.5h6.5v-1h-6V6h12v2h1V3.5l-.5-.5zm-13 2V3h4.79l.85.85.36.15H14v1H1.5zM13 15h-1v-3H9v-1h3V8h1v3h3v1h-3v3z"/></svg>
+                </button>
+                <!-- Collapse All Icon -->
+                <button onclick="event.stopPropagation(); collapseAllFolders()" title="Collapse Folders in Explorer" class="p-1 rounded hover:bg-[#383838]">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M9 9H4v1h5V9zM7 6H4v1h3V6zm7-3v10l-1 1H3l-1-1V3l1-1h10l1 1zm-1 0H3v10h10V3z"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Inline Creator Input (Hidden unless creating file/folder) -->
+            <div id="inline-creator-box" class="hidden px-6 py-1">
+              <div class="flex items-center gap-1.5 bg-[#242424] border border-[#0078d4] px-2 py-0.5 rounded-[2px]">
+                <span id="inline-creator-icon" class="text-[11px] text-[#9cdcfe]">📄</span>
+                <input id="inline-creator-input" type="text" placeholder="filename.php" class="w-full bg-transparent text-[12px] text-white outline-none font-code" />
+              </div>
+            </div>
+
+            <!-- Dynamic File Tree Container -->
+            <div id="explorer-file-tree" class="py-0.5 text-[13px]"></div>
+          </div>
+        </div>
+
+        <!-- Bottom Explorer Accordions: OUTLINE & TIMELINE -->
+        <div class="border-t vsc-border shrink-0 text-[11px] font-bold text-[#cccccc]">
+          <div onclick="toggleFolder('outline-body', 'outline-chev')" class="flex items-center gap-1 px-2 py-1 vsc-hover cursor-pointer border-b vsc-border">
+            <svg id="outline-chev" class="w-3.5 h-3.5 transition-transform rotate-90" viewBox="0 0 16 16" fill="currentColor"><path d="M6 4l4 4-4 4V4z"/></svg>
+            <span>OUTLINE</span>
+          </div>
+          <div id="outline-body" class="max-h-[115px] overflow-y-auto px-3 py-1.5 text-[12px] font-normal text-[#9cdcfe] space-y-1 border-b vsc-border">
+            <!-- Populated dynamically based on active file -->
+          </div>
+
+          <div onclick="toggleFolder('timeline-body', 'timeline-chev')" class="flex items-center gap-1 px-2 py-1 vsc-hover cursor-pointer">
+            <svg id="timeline-chev" class="w-3.5 h-3.5 transition-transform" viewBox="0 0 16 16" fill="currentColor"><path d="M6 4l4 4-4 4V4z"/></svg>
+            <span>TIMELINE</span>
+          </div>
+          <div id="timeline-body" class="hidden max-h-[100px] overflow-y-auto px-3 py-1.5 text-[11.5px] font-normal text-[#858585] space-y-1">
+            <!-- Populated from git commits -->
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: SEARCH -->
+      <div id="view-search" class="hidden flex-col h-full p-3">
+        <div class="text-[11px] uppercase tracking-wider text-[#bbbbbb] mb-2">Search</div>
+        <input id="sidebar-search-input" oninput="performSidebarSearch(this.value)" type="text" placeholder="Search across files..." class="w-full vsc-input border focus:border-[#0078d4] outline-none px-2.5 py-1 text-[12.5px] text-white rounded-[3px] mb-2" />
+        <div id="search-summary" class="text-[11px] text-[#858585] mb-2">Type to search across Rakib's portfolio</div>
+        <div id="search-results-list" class="flex-1 overflow-y-auto space-y-2 text-[12px] text-[#cccccc]"></div>
+      </div>
+
+      <!-- VIEW 3: SOURCE CONTROL (GIT) -->
+      <div id="view-git" class="hidden flex-col h-full p-3">
+        <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-[#bbbbbb] mb-2">
+          <span>Source Control</span>
+          <span id="git-branch-label" class="text-[10px] bg-[#2b2b2b] px-1.5 py-0.5 rounded">main</span>
+        </div>
+        <input id="git-commit-msg" onkeydown="if(event.ctrlKey && event.key==='Enter') commitChanges()" type="text" placeholder="Message (Ctrl+Enter to commit)" class="w-full vsc-input border focus:border-[#0078d4] outline-none px-2.5 py-1 text-[12px] text-white rounded-[3px] mb-2" />
+        <button onclick="commitChanges()" class="w-full bg-[#0078d4] hover:bg-[#026ec1] text-white text-[12px] py-1 rounded-[3px] font-medium mb-3 transition">✓ Commit &amp; Push</button>
+
+        <div class="text-[11px] uppercase text-[#858585] font-semibold mb-1.5 flex justify-between">
+          <span>Changes</span>
+          <span id="git-changes-count">0</span>
+        </div>
+        <div id="git-changes-list" class="space-y-1 text-[12px] mb-4 max-h-[140px] overflow-y-auto"></div>
+
+        <div class="text-[11px] uppercase text-[#858585] font-semibold mb-1.5">Commit History</div>
+        <div id="git-history-list" class="flex-1 space-y-2 text-[11.5px] text-[#9e9e9e] overflow-y-auto"></div>
+      </div>
+
+      <!-- VIEW 4: RUN AND DEBUG -->
+      <div id="view-debug" class="hidden flex-col h-full p-3">
+        <div class="text-[11px] uppercase tracking-wider text-[#bbbbbb] mb-3">Run and Debug</div>
+        <select id="debug-config-select" class="w-full vsc-input border text-[#cccccc] text-[12px] px-2 py-1 rounded-[3px] mb-2 outline-none">
+          <option value="laravel">Launch Laravel Dev Server (Artisan)</option>
+          <option value="preview">Preview Portfolio UI (Browser)</option>
+        </select>
+        <button onclick="runDebugConfig()" class="w-full bg-[#0078d4] hover:bg-[#026ec1] text-white text-[12px] py-1.5 rounded-[3px] font-medium mb-3 flex items-center justify-center gap-2 transition">
+          <span>▶</span> Start Debugging (F5)
+        </button>
+        <div class="border-t vsc-border pt-3 text-[11.5px] text-[#cccccc] space-y-1.5">
+          <div class="font-semibold text-[#858585] text-[10.5px]">STACK RUNTIME</div>
+          <div>• PHP 8.3.12 (Zend Engine)</div>
+          <div>• Laravel Framework 11.x</div>
+          <div>• WordPress 6.7 Core</div>
+          <div>• MySQL 8.0 / Tailwind CSS</div>
+        </div>
+      </div>
+
+      <!-- VIEW 5: EXTENSIONS -->
+      <div id="view-extensions" class="hidden flex-col h-full p-3">
+        <div class="text-[11px] uppercase tracking-wider text-[#bbbbbb] mb-2">Extensions</div>
+        <input oninput="renderExtensions(this.value)" type="text" placeholder="Search Extensions in Marketplace" class="w-full vsc-input border focus:border-[#0078d4] outline-none px-2.5 py-1 text-[12px] text-white rounded-[3px] mb-2.5" />
+        <div id="extensions-list" class="flex-1 space-y-2 overflow-y-auto text-[12px]"></div>
+      </div>
+
+    </aside>
+
+    <!-- Primary Sidebar Resizer -->
+    <div id="sidebar-resizer" class="resizer-v"></div>
+
+    <!-- C. CENTER EDITOR GROUP(S) + BOTTOM PANEL -->
+    <main class="flex-1 flex flex-col min-w-0 vsc-editor overflow-hidden">
+
+      <!-- Split Editor Wrapper (Primary + Optional Secondary Split Editor) -->
+      <div id="editors-split-wrapper" class="flex-1 flex min-h-0 overflow-hidden">
+
+        <!-- PRIMARY EDITOR PANE -->
+        <div id="primary-editor-pane" class="flex-1 flex flex-col min-w-0 overflow-hidden relative">
+          <!-- Tab Bar (35px) -->
+          <div class="h-[35px] vsc-titlebar border-b flex items-center justify-between shrink-0 overflow-hidden">
+            <div id="tabs-container" class="flex items-center h-full overflow-x-auto no-scrollbar"></div>
+
+            <!-- Editor Right Action Buttons -->
+            <div class="flex items-center gap-1 px-2 shrink-0 h-full border-l vsc-border">
+              <button onclick="togglePreviewModal(true)" class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#0078d4]/20 hover:bg-[#0078d4] text-[#3794ff] hover:text-white text-[11.5px] font-medium transition" title="Open Live Portfolio Preview (F5)">
+                <svg class="w-3 h-3" viewBox="0 0 16 16" fill="currentColor"><path d="M4 3l9 5-9 5V3z"/></svg>
+                <span>Live Preview</span>
+              </button>
+              <button onclick="toggleSplitEditor()" id="split-editor-btn" class="p-1.5 rounded vsc-hover text-[#cccccc]" title="Split Editor Right (Ctrl+\)">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M14 1H3L2 2v11l1 1h11l1-1V2l-1-1zM8 13H3V2h5v11zm6 0H9V2h5v11z"/></svg>
+              </button>
+              <button onclick="toggleFindWidget()" class="p-1.5 rounded vsc-hover text-[#cccccc]" title="Find in File (Ctrl+F)">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.656a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Breadcrumb Bar (22px) -->
+          <div id="breadcrumb-bar" class="h-[22px] vsc-editor border-b border-[#2b2b2b]/60 px-4 flex items-center gap-1.5 text-[12px] text-[#969696] shrink-0 overflow-x-auto"></div>
+
+          <!-- In-Editor Find Widget (Ctrl+F) -->
+          <div id="editor-find-widget" class="hidden absolute top-[62px] right-24 z-30 bg-[#252526] border border-[#3c3c3c] shadow-xl rounded-[4px] p-1.5 flex items-center gap-1.5">
+            <input id="editor-find-input" oninput="runEditorFind(this.value)" type="text" placeholder="Find" class="bg-[#313131] border border-[#0078d4] text-white text-[12px] px-2 py-0.5 rounded-[2px] outline-none w-[170px]" />
+            <span id="editor-find-count" class="text-[11px] text-[#858585] px-1">No results</span>
+            <button onclick="toggleFindWidget(false)" class="px-1.5 py-0.5 rounded hover:bg-[#3c3c3c] text-[#cccccc] text-xs" title="Close (Esc)">×</button>
+          </div>
+
+          <!-- Code Editor + Interactive Minimap -->
+          <div class="flex-1 flex min-h-0 relative overflow-hidden">
+            <div id="code-editor-container" class="code-area flex-1 overflow-y-auto overflow-x-auto py-2 font-code"></div>
+
+            <!-- Interactive Minimap -->
+            <div id="minimap" onclick="scrollFromMinimap(event)" class="hidden lg:block w-[82px] vsc-editor border-l border-[#2b2b2b]/50 p-1.5 overflow-hidden select-none opacity-80 shrink-0 cursor-pointer relative">
+              <div id="minimap-viewport" class="w-full h-[80px] bg-white/10 border border-white/15 rounded-[2px] mb-1 pointer-events-none transition-transform duration-75"></div>
+              <div id="minimap-lines" class="space-y-[2px] pointer-events-none"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECONDARY SPLIT EDITOR PANE (Hidden until Split Editor clicked) -->
+        <div id="secondary-editor-pane" class="hidden flex-1 flex-col min-w-0 border-l vsc-border overflow-hidden">
+          <div class="h-[35px] vsc-titlebar border-b flex items-center justify-between px-3 shrink-0">
+            <div class="flex items-center gap-2 text-[12.5px] text-white">
+              <span class="text-[#cbcb41] font-bold text-[11px]">{}</span>
+              <select id="split-file-selector" onchange="renderSplitEditor(this.value)" class="bg-transparent text-white outline-none cursor-pointer text-[12.5px]"></select>
+            </div>
+            <button onclick="toggleSplitEditor(false)" class="p-1 rounded vsc-hover text-[#cccccc]" title="Close Split Editor">×</button>
+          </div>
+          <div class="h-[22px] vsc-editor border-b border-[#2b2b2b]/60 px-4 flex items-center text-[11.5px] text-[#858585] shrink-0">
+            Split View • Read-only Reference
+          </div>
+          <div id="split-code-container" class="code-area flex-1 overflow-y-auto overflow-x-auto py-2 font-code"></div>
+        </div>
+
+      </div>
+
+      <!-- Horizontal Resizer for Bottom Panel -->
+      <div id="panel-resizer" class="resizer-h border-t vsc-border"></div>
+
+      <!-- 4. BOTTOM PANEL (PROBLEMS, OUTPUT, DEBUG CONSOLE, TERMINAL, PORTS) -->
+      <section id="bottom-panel" class="h-[185px] min-h-[36px] max-h-[520px] vsc-panel flex flex-col shrink-0">
+        <!-- Panel Header Tabs -->
+        <div class="h-[34px] px-4 flex items-center justify-between border-b vsc-border text-[11px] tracking-wide shrink-0">
+          <div class="flex items-center gap-4 sm:gap-5 h-full overflow-x-auto">
+            <button onclick="switchPanelTab('problems')" id="ptab-problems" class="panel-tab h-full flex items-center gap-1.5 text-[#858585] hover:text-white border-b border-transparent shrink-0">
+              <span>PROBLEMS</span>
+              <span id="problems-badge" class="bg-[#2b2b2b] text-[#cccccc] px-1.5 rounded-full text-[10px]">0</span>
+            </button>
+            <button onclick="switchPanelTab('output')" id="ptab-output" class="panel-tab h-full flex items-center gap-1.5 text-[#858585] hover:text-white border-b border-transparent shrink-0">
+              <span>OUTPUT</span>
+            </button>
+            <button onclick="switchPanelTab('debug')" id="ptab-debug" class="panel-tab hidden sm:flex h-full items-center gap-1.5 text-[#858585] hover:text-white border-b border-transparent shrink-0">
+              <span>DEBUG CONSOLE</span>
+            </button>
+            <button onclick="switchPanelTab('terminal')" id="ptab-terminal" class="panel-tab h-full flex items-center gap-1.5 text-white border-b border-[#0078d4] shrink-0">
+              <span>TERMINAL</span>
+            </button>
+            <button onclick="switchPanelTab('ports')" id="ptab-ports" class="panel-tab hidden md:flex h-full items-center gap-1.5 text-[#858585] hover:text-white border-b border-transparent shrink-0">
+              <span>PORTS</span>
+              <span class="bg-[#0078d4]/30 text-[#3794ff] px-1.5 rounded-full text-[10px]">1</span>
+            </button>
+          </div>
+
+          <!-- Right Terminal & Panel Controls -->
+          <div class="flex items-center gap-1.5 text-[#cccccc] shrink-0">
+            <div class="hidden lg:flex items-center gap-1 mr-1">
+              <button onclick="runTerminalCmd('whoami')" class="px-2 py-0.5 bg-[#252526] hover:bg-[#333] border border-[#383838] rounded text-[10.5px] font-code text-[#9cdcfe]">whoami</button>
+              <button onclick="runTerminalCmd('skills')" class="px-2 py-0.5 bg-[#252526] hover:bg-[#333] border border-[#383838] rounded text-[10.5px] font-code text-[#ce9178]">skills</button>
+              <button onclick="runTerminalCmd('php artisan serve')" class="px-2 py-0.5 bg-[#252526] hover:bg-[#333] border border-[#383838] rounded text-[10.5px] font-code text-[#4ec9b0]">artisan serve</button>
+            </div>
+            <select id="terminal-shell-select" onchange="changeTerminalShell(this.value)" class="hidden sm:inline bg-[#252526] border border-[#383838] text-[11px] text-[#cccccc] rounded px-1.5 py-0.5 outline-none font-code">
+              <option value="pwsh">pwsh</option>
+              <option value="bash">bash</option>
+              <option value="php">php -a</option>
+            </select>
+            <button onclick="createNewTerminalInstance()" title="New Terminal (+)" class="p-1 rounded vsc-hover">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M14 7v1H8v6H7V8H1V7h6V1h1v6h6z"/></svg>
+            </button>
+            <button onclick="runTerminalCmd('clear')" title="Clear Terminal" class="p-1 rounded vsc-hover">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M10 3h3v1h-1v9l-1 1H4l-1-1V4H2V3h3V2a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1zM9 2H6v1h3V2zM4 13h7V4H4v9zm2-8H5v7h1V5zm3 0H8v7h1V5z"/></svg>
+            </button>
+            <button onclick="toggleMaximizePanel()" title="Maximize Panel Size" class="p-1 rounded vsc-hover">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M3.146 10.854l.708.708L8 7.414l4.146 4.148.708-.708L8 6l-4.854 4.854z"/></svg>
+            </button>
+            <button onclick="toggleBottomPanel(false)" title="Close Panel" class="p-1 rounded vsc-hover">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 1 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel Content Views -->
+        <div id="panel-scroll-body" class="flex-1 overflow-y-auto p-3 font-code text-[12.5px]">
+          <!-- 1. TERMINAL -->
+          <div id="pview-terminal" onclick="document.getElementById('terminal-input').focus()" class="min-h-full flex flex-col">
+            <div id="terminal-history" class="space-y-1 text-[#cccccc]">
+              <div class="text-[#858585]">Windows PowerShell — MD.RAKIB HASAN Developer Environment (Laravel &amp; WordPress)</div>
+              <div>Type <span class="text-[#4ec9b0]">help</span> to list commands, or try <span class="text-[#9cdcfe]">whoami</span>, <span class="text-[#9cdcfe]">skills</span>, <span class="text-[#9cdcfe]">projects</span>, <span class="text-[#9cdcfe]">contact</span>, <span class="text-[#9cdcfe]">ls</span>, <span class="text-[#9cdcfe]">preview</span>.</div>
+            </div>
+            <div class="flex items-center gap-1.5 mt-1.5">
+              <span id="terminal-prompt-label" class="text-[#4ec9b0] shrink-0">PS C:\Users\Rakib\rakib-hasan-portfolio&gt;</span>
+              <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" class="flex-1 bg-transparent border-none outline-none text-white font-code text-[12.5px]" />
+            </div>
+          </div>
+
+          <!-- 2. PROBLEMS -->
+          <div id="pview-problems" class="hidden space-y-1.5 text-[#858585]">
+            No problems have been detected in the workspace.
+          </div>
+
+          <!-- 3. OUTPUT -->
+          <div id="pview-output" class="hidden text-[#9cdcfe] space-y-1">
+            <div>[Info  - 21:35:00] PHP Intelephense v1.12.6 initialized for rakib-hasan-portfolio.</div>
+            <div>[Info  - 21:35:01] Laravel Blade &amp; WordPress Hooks index built (0 errors).</div>
+            <div>[Info  - 21:35:02] Profile loaded: MD.RAKIB HASAN (Gaibandha, Bangladesh).</div>
+          </div>
+
+          <!-- 4. DEBUG CONSOLE -->
+          <div id="pview-debug" class="hidden flex flex-col space-y-1.5">
+            <div id="debug-console-history" class="text-[#858585]">Interactive JS/PHP Expression Evaluator — Type an expression below (e.g., <code>2 + 2</code> or <code>FILES['src/about.php'].lang</code>)</div>
+            <div class="flex items-center gap-1.5 text-[#3794ff]">
+              <span>&gt;</span>
+              <input id="debug-console-input" onkeydown="if(event.key==='Enter') evalDebugExpr(this)" type="text" placeholder="Evaluate expression..." class="flex-1 bg-transparent outline-none text-white font-code text-[12.5px]" />
+            </div>
+          </div>
+
+          <!-- 5. PORTS -->
+          <div id="pview-ports" class="hidden text-[#cccccc]">
+            <div class="grid grid-cols-4 text-[11px] text-[#858585] border-b vsc-border pb-1 mb-1.5">
+              <span>Port</span><span>Forwarded Address</span><span>Visibility</span><span>Process</span>
+            </div>
+            <div class="grid grid-cols-4 text-[12px] items-center">
+              <span class="text-[#4ec9b0]">8000</span>
+              <button onclick="togglePreviewModal(true)" class="text-left text-[#3794ff] hover:underline flex items-center gap-1">
+                <span>http://127.0.0.1:8000</span><span>🌐</span>
+              </button>
+              <span>Public (Live Preview)</span>
+              <span>php artisan serve</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- D. SECONDARY SIDE BAR: AI PORTFOLIO ASSISTANT (Right Side, Toggleable) -->
+    <aside id="secondary-sidebar" class="hidden w-[275px] vsc-sidebar border-l flex flex-col shrink-0 overflow-hidden">
+      <div class="h-[35px] px-3 border-b vsc-border flex items-center justify-between text-[11px] uppercase tracking-wider text-[#bbbbbb]">
+        <span class="flex items-center gap-1.5"><span class="text-[#3794ff]">✦</span> Rakib AI Assistant</span>
+        <button onclick="toggleSecondarySidebar(false)" class="p-1 rounded vsc-hover">×</button>
+      </div>
+      <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-3 space-y-3 text-[12px] leading-relaxed">
+        <div class="p-2.5 rounded bg-[#222222] border border-[#2f2f2f] text-[#cccccc]">
+          Hi! I'm <strong class="text-white">MD.RAKIB HASAN's</strong> workspace assistant. Ask me about his <span class="text-[#9cdcfe]">WordPress</span> &amp; <span class="text-[#ff2d20]">Laravel</span> skills, projects, or contact details!
+        </div>
+      </div>
+      <div class="p-2.5 border-t vsc-border space-y-2">
+        <div class="flex flex-wrap gap-1">
+          <button onclick="askAiAssistant('What are Rakib\'s main skills?')" class="text-[10.5px] px-2 py-0.5 rounded bg-[#252526] hover:bg-[#333] border border-[#383838] text-[#9cdcfe]">Skills</button>
+          <button onclick="askAiAssistant('How can I contact Rakib?')" class="text-[10.5px] px-2 py-0.5 rounded bg-[#252526] hover:bg-[#333] border border-[#383838] text-[#4ec9b0]">Contact</button>
+          <button onclick="askAiAssistant('Where is Rakib located?')" class="text-[10.5px] px-2 py-0.5 rounded bg-[#252526] hover:bg-[#333] border border-[#383838] text-[#ce9178]">Location</button>
+        </div>
+        <div class="flex gap-1.5">
+          <input id="ai-chat-input" onkeydown="if(event.key==='Enter') sendAiInput()" type="text" placeholder="Ask about MD.RAKIB HASAN..." class="flex-1 vsc-input border focus:border-[#0078d4] outline-none px-2.5 py-1 rounded-[3px] text-[12px] text-white" />
+          <button onclick="sendAiInput()" class="px-2.5 py-1 bg-[#0078d4] hover:bg-[#026ec1] text-white rounded-[3px] text-xs">↑</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== 3. AUTHENTIC STATUS BAR (22px) ==================== -->
+  <footer class="h-[22px] vsc-statusbar border-t flex items-center justify-between text-[11.5px] text-[#cccccc] shrink-0 z-30">
+    <!-- Left Status Items -->
+    <div class="flex items-center h-full">
+      <button onclick="showToast('Remote SSH: Connected to rakib-dev@gaibandha-bd')" class="h-full px-2.5 bg-[#0078d4] hover:bg-[#1084d8] text-white flex items-center justify-center" title="Open a Remote Window">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M5.5 3.5L2 7l3.5 3.5.7-.7L3.4 7l2.8-2.8-.7-.7zm5 0l-.7.7L12.6 7l-2.8 2.8.7.7L14 7l-3.5-3.5z"/></svg>
+      </button>
+
+      <button onclick="switchBranchPrompt()" class="h-full px-2.5 vsc-hover flex items-center gap-1.5" title="Checkout Branch">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M11.5 9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM4.5 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm0 9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM5 5.4V10.6a2.5 2.5 0 0 1 1 0V8h3.5A2.5 2.5 0 0 0 12 5.5V5h-1v.5A1.5 1.5 0 0 1 9.5 7H6V5.4a2.5 2.5 0 0 1-1 0z"/></svg>
+        <span id="status-branch">main*</span>
+      </button>
+
+      <button onclick="showToast('Synchronized changes with origin/main')" class="h-full px-2 vsc-hover flex items-center" title="Synchronize Changes">
+        ↻
+      </button>
+
+      <button onclick="toggleBottomPanel(true); switchPanelTab('problems')" class="h-full px-2 vsc-hover flex items-center gap-1.5" title="No Problems">
+        <span id="status-errors">⊗ 0</span>
+        <span>⚠ 0</span>
+      </button>
+    </div>
+
+    <!-- Right Status Items -->
+    <div class="flex items-center h-full">
+      <span id="status-cursor" class="hidden sm:flex h-full px-2.5 vsc-hover items-center">Ln 1, Col 1</span>
+      <span class="hidden md:flex h-full px-2.5 vsc-hover items-center">Spaces: 4</span>
+      <span class="hidden md:flex h-full px-2.5 vsc-hover items-center">UTF-8</span>
+      <button id="status-eol" onclick="toggleLineEnding()" class="hidden lg:flex h-full px-2.5 vsc-hover items-center" title="Select End of Line Sequence">LF</button>
+      <button id="status-lang" onclick="openCommandPalette('')" class="h-full px-2.5 vsc-hover flex items-center font-medium text-[#9cdcfe]" title="Select Language Mode">PHP</button>
+      <button onclick="togglePreviewModal(true)" class="h-full px-2.5 vsc-hover flex items-center gap-1 text-[#4ec9b0]" title="Port: 8000 — Click to Launch Live Portfolio">
+        <span>📡 Port: 8000</span>
+      </button>
+      <button onclick="showToast('MD.RAKIB HASAN — WordPress & Laravel Portfolio Ready!')" class="h-full px-2.5 vsc-hover flex items-center" title="Notifications">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5A3.5 3.5 0 0 0 4.5 5v2.9L3.3 9.7a.5.5 0 0 0 .4.8h8.6a.5.5 0 0 0 .4-.8l-1.2-1.8V5A3.5 3.5 0 0 0 8 1.5zM6.5 12a1.5 1.5 0 0 0 3 0h-3z"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==================== 4. COMMAND PALETTE MODAL (Ctrl+P / Ctrl+Shift+P) ==================== -->
+  <div id="command-palette-backdrop" onclick="closeCommandPalette()" class="hidden fixed inset-0 bg-black/40 z-50 flex justify-center pt-2">
+    <div onclick="event.stopPropagation()" class="w-[92%] max-w-[600px] bg-[#252526] border border-[#3c3c3c] rounded-[6px] shadow-2xl overflow-hidden h-fit">
+      <div class="p-2 border-b border-[#333333]">
+        <input id="palette-input" oninput="filterPalette(this.value)" onkeydown="handlePaletteKey(event)" type="text" placeholder="Search files by name or type '>' for commands..." class="w-full bg-[#313131] border border-[#0078d4] rounded-[3px] px-3 py-1.5 text-[13px] text-white outline-none font-code" />
+      </div>
+      <div id="palette-list" class="max-h-[320px] overflow-y-auto py-1 text-[13px]"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. LIVE PORTFOLIO PREVIEW MODAL ==================== -->
+  <div id="preview-modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-[2px] z-50 flex items-center justify-center p-3 sm:p-6">
+    <div class="w-full max-w-[940px] max-h-[90vh] bg-[#181818] border border-[#333333] rounded-lg shadow-2xl flex flex-col overflow-hidden">
+      <div class="h-[38px] bg-[#202020] border-b border-[#2b2b2b] px-4 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
+          <span class="ml-2 text-[12px] text-[#9e9e9e] font-code">http://127.0.0.1:8000 — MD.RAKIB HASAN (Portfolio Live Server)</span>
+        </div>
+        <button onclick="togglePreviewModal(false)" class="px-2.5 py-1 rounded bg-[#2b2b2b] hover:bg-[#3c3c3c] text-white text-[12px]">Back to VS Code (Esc)</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6 text-[#e0e0e0] select-text">
+        <!-- Hero -->
+        <div class="bg-[#1f1f1f] border border-[#2e2e2e] rounded-lg p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#0078d4]/20 text-[#3794ff] text-[11.5px] font-medium mb-2">
+              <span class="w-2 h-2 rounded-full bg-[#4ec9b0]"></span> Available for WordPress &amp; Laravel Projects
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">MD.RAKIB HASAN</h1>
+            <p class="text-[#9cdcfe] text-sm sm:text-base mt-1 font-medium">Web Developer (WordPress &amp; Laravel Specialist)</p>
+            <p class="text-[#858585] text-xs sm:text-sm mt-2">📍 Bazra Kanchi Bari, Sundarganj, Gaibandha, Bangladesh</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://rakibhasandc27.blogspot.com/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded bg-[#0078d4] hover:bg-[#026ec1] text-white text-xs font-semibold transition">Visit Website / Blog ↗</a>
+            <button onclick="copyText('mdrakibasfyia@gmail.com', 'Email copied!')" class="px-3.5 py-2 rounded bg-[#2a2d2e] hover:bg-[#37373d] text-white text-xs font-medium border border-[#3c3c3c] transition">Copy Email</button>
+          </div>
+        </div>
+
+        <!-- Skills & Contact -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="bg-[#1f1f1f] border border-[#2e2e2e] rounded-lg p-5">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-[#858585] mb-3">Core Technical Stack</h2>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-3 py-1.5 rounded bg-[#252526] border border-[#383838] text-[#ff2d20] font-semibold">Laravel (REST APIs, Eloquent, Blade, Livewire)</span>
+              <span class="px-3 py-1.5 rounded bg-[#252526] border border-[#383838] text-[#3794ff] font-semibold">WordPress (Custom Themes, Plugins, WooCommerce, Elementor)</span>
+              <span class="px-3 py-1.5 rounded bg-[#252526] border border-[#383838] text-[#a074c4] font-semibold">PHP 8+</span>
+              <span class="px-3 py-1.5 rounded bg-[#252526] border border-[#383838] text-[#f1e05a] font-semibold">JavaScript</span>
+              <span class="px-3 py-1.5 rounded bg-[#252526] border border-[#383838] text-[#4ec9b0] font-semibold">MySQL</span>
+              <span class="px-3 py-1.5 rounded bg-[#252526] border border-[#383838] text-[#9cdcfe] font-semibold">HTML5 / CSS3 / Tailwind CSS</span>
+              <span class="px-3 py-1.5 rounded bg-[#252526] border border-[#383838] text-[#ce9178] font-semibold">Git &amp; GitHub</span>
+            </div>
+          </div>
+
+          <div class="bg-[#1f1f1f] border border-[#2e2e2e] rounded-lg p-5 space-y-2.5 text-xs sm:text-sm">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-[#858585] mb-2">Direct Contact</h2>
+            <div class="flex items-center justify-between py-1 border-b border-[#2b2b2b]">
+              <span class="text-[#858585]">Email:</span>
+              <button onclick="copyText('mdrakibasfyia@gmail.com', 'Email copied!')" class="text-[#9cdcfe] hover:underline font-code">mdrakibasfyia@gmail.com</button>
+            </div>
+            <div class="flex items-center justify-between py-1 border-b border-[#2b2b2b]">
+              <span class="text-[#858585]">Phone:</span>
+              <button onclick="copyText('01518935652', 'Phone number copied!')" class="text-[#4ec9b0] hover:underline font-code">01518935652</button>
+            </div>
+            <div class="flex items-center justify-between py-1">
+              <span class="text-[#858585]">Website:</span>
+              <a href="https://rakibhasandc27.blogspot.com/" target="_blank" rel="noopener noreferrer" class="text-[#ce9178] hover:underline font-code truncate max-w-[230px]">rakibhasandc27.blogspot.com</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Projects -->
+        <div class="bg-[#1f1f1f] border border-[#2e2e2e] rounded-lg p-5">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-[#858585] mb-3">Featured Projects &amp; Services</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+            <div class="p-4 rounded bg-[#252526] border border-[#333333]">
+              <div class="text-[#ff2d20] font-semibold mb-1">Laravel Web Applications</div>
+              <p class="text-[#aaaaaa] leading-relaxed">Full-stack Laravel systems with Eloquent ORM, Livewire reactive components, RESTful APIs, and role-based admin dashboards.</p>
+            </div>
+            <div class="p-4 rounded bg-[#252526] border border-[#333333]">
+              <div class="text-[#3794ff] font-semibold mb-1">Custom WordPress &amp; WooCommerce</div>
+              <p class="text-[#aaaaaa] leading-relaxed">Custom theme &amp; plugin development, Elementor architecture, WooCommerce stores, and Core Web Vitals speed optimization.</p>
+            </div>
+            <div class="p-4 rounded bg-[#252526] border border-[#333333]">
+              <div class="text-[#4ec9b0] font-semibold mb-1">Developer Blog &amp; Tutorials</div>
+              <p class="text-[#aaaaaa] leading-relaxed">Technical articles and web development resources published at rakibhasandc27.blogspot.com.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. VS CODE NOTIFICATION TOAST ==================== -->
+  <div id="vscode-toast" class="hidden fixed bottom-8 right-4 bg-[#252526] text-[#cccccc] px-3.5 py-2.5 rounded-[4px] border border-[#3c3c3c] shadow-2xl z-50 flex items-center gap-2.5 text-[12px]">
+    <span class="text-[#3794ff]">ⓘ</span>
+    <span id="toast-message">Notification</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT WORKBENCH ENGINE ==================== -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. DEFAULT WORKSPACE FILES (MD.RAKIB HASAN)
+    // ---------------------------------------------------------
+    const DEFAULT_FILES = {
+      'src/about.php': {
+        lang: 'PHP',
+        icon: 'php',
+        iconColor: '#a074c4',
+        content: `<?php
+
+namespace App\\Portfolio;
+
+/**
+ * Developer Profile — MD.RAKIB HASAN
+ * Web Developer (WordPress & Laravel Specialist)
+ */
+class RakibHasan
+{
+    public string $name     = 'MD.RAKIB HASAN';
+    public string $role     = 'Web Developer (WordPress & Laravel Specialist)';
+    public string $location = 'Bazra Kanchi Bari, Sundarganj, Gaibandha, Bangladesh';
+    public string $phone    = '01518935652';
+    public string $email    = 'mdrakibasfyia@gmail.com';
+    public string $website  = 'https://rakibhasandc27.blogspot.com/';
+
+    public function getSummary(): string
+    {
+        return "Full-stack Web Developer specializing in scalable Laravel "
+             . "applications, REST APIs, and custom WordPress solutions.";
+    }
+
+    public function isAvailableForHire(): bool
+    {
+        return true;
+    }
+}`
+      },
+      'src/skills.json': {
+        lang: 'JSON',
+        icon: '{}',
+        iconColor: '#cbcb41',
+        content: `{
+  "developer": "MD.RAKIB HASAN",
+  "role": "Web Developer (WordPress & Laravel Specialist)",
+  "wordpress": [
+    "Custom Themes",
+    "Plugin Development",
+    "WooCommerce",
+    "Elementor",
+    "Speed Optimization"
+  ],
+  "laravel": [
+    "REST APIs",
+    "Eloquent ORM",
+    "Blade",
+    "Livewire",
+    "MySQL"
+  ],
+  "core_web": [
+    "PHP",
+    "JavaScript",
+    "HTML5",
+    "CSS3",
+    "Tailwind CSS",
+    "Git/GitHub"
+  ]
+}`
+      },
+      'src/projects.js': {
+        lang: 'JavaScript',
+        icon: 'JS',
+        iconColor: '#f1e05a',
+        content: `/**
+ * Featured Projects by MD.RAKIB HASAN
+ */
+const projects = [
+  {
+    name: "Laravel Enterprise CRM & Inventory System",
+    tech: ["Laravel", "Eloquent ORM", "Livewire", "MySQL", "Tailwind CSS"],
+    highlights: "Role-based access control, REST API integration, and real-time analytics."
+  },
+  {
+    name: "Custom WordPress & WooCommerce E-Commerce Platform",
+    tech: ["WordPress", "PHP", "WooCommerce", "Elementor", "JavaScript"],
+    highlights: "Custom theme & plugin hooks, payment gateway integration, 98+ PageSpeed score."
+  },
+  {
+    name: "Rakib Hasan Tech Blog & Portfolio Hub",
+    tech: ["HTML5", "CSS3", "JavaScript", "SEO"],
+    url: "https://rakibhasandc27.blogspot.com/"
+  }
+];
+
+function getFeaturedProjects() {
+  return projects;
+}`
+      },
+      'resources/views/contact.blade.php': {
+        lang: 'Blade',
+        icon: 'B',
+        iconColor: '#ff2d20',
+        content: `@extends('layouts.master')
+
+@section('title', 'Contact — MD.RAKIB HASAN')
+
+@section('content')
+<section class="contact-wrapper">
+    <h1>Contact MD.RAKIB HASAN</h1>
+    <p>Web Developer (WordPress & Laravel Specialist)</p>
+
+    <div class="contact-details">
+        <p><strong>Location:</strong> Bazra Kanchi Bari, Sundarganj, Gaibandha, Bangladesh</p>
+        <p><strong>Phone:</strong> 01518935652</p>
+        <p><strong>Email:</strong> mdrakibasfyia@gmail.com</p>
+        <p><strong>Website:</strong> https://rakibhasandc27.blogspot.com/</p>
+    </div>
+</section>
+@endsection`
+      },
+      'README.md': {
+        lang: 'Markdown',
+        icon: 'M↓',
+        iconColor: '#519aba',
+        content: `# MD.RAKIB HASAN — Visual Studio Code Portfolio
+
+Welcome to my interactive developer workspace!
+
+- **Name:** MD.RAKIB HASAN
+- **Role:** Web Developer (WordPress & Laravel Specialist)
+- **Location:** Bazra Kanchi Bari, Sundarganj, Gaibandha, Bangladesh
+- **Phone:** 01518935652
+- **Email:** mdrakibasfyia@gmail.com
+- **Website:** https://rakibhasandc27.blogspot.com/
+
+## Interactive Features
+1. **Edit Any File:** Click any line in the editor to type; unsaved files show a dirty dot (\`●\`) and appear in **Source Control**.
+2. **Command Palette:** Press \`Ctrl+P\` (or \`Ctrl+Shift+P\`) to jump to files or run commands.
+3. **Interactive Terminal:** Run \`whoami\`, \`skills\`, \`projects\`, \`contact\`, \`ls\`, \`cat src/about.php\`, or \`php artisan serve\`.
+4. **Live Preview:** Click **Live Preview** in the top-right tab bar or press \`F5\`.`
+      }
+    };
+
+    // Clone into working state
+    let FILES = JSON.parse(JSON.stringify(DEFAULT_FILES));
+    let customFolders = new Set(['src', 'resources', 'resources/views']);
+    let collapsedFolders = new Set();
+    let dirtyFiles = new Set();
+    let openTabs = ['src/about.php', 'src/skills.json', 'src/projects.js', 'resources/views/contact.blade.php'];
+    let activeFile = 'src/about.php';
+    let splitFile = 'src/skills.json';
+    let isSplitOpen = false;
+    let activeLineIndex = 10;
+    let findQuery = '';
+
+    // Navigation History
+    let navHistory = ['src/about.php'];
+    let navIndex = 0;
+
+    // Git History
+    let gitCommits = [
+      { hash: 'a84f21c', msg: 'feat: add WordPress & Laravel portfolio files', author: 'MD.RAKIB HASAN', time: 'Just now' },
+      { hash: '71c90e4', msg: 'chore: update Gaibandha contact & blog URL', author: 'MD.RAKIB HASAN', time: '2 hours ago' },
+      { hash: '3b12d9a', msg: 'init: rakib-hasan-portfolio workspace', author: 'MD.RAKIB HASAN', time: '1 day ago' }
+    ];
+
+    // Extensions Data
+    let EXTENSIONS = [
+      { id: 'intelephense', name: 'PHP Intelephense', author: 'Ben Mewburn', desc: 'PHP code intelligence for Visual Studio Code', installed: true },
+      { id: 'blade', name: 'Laravel Blade Snippets', author: 'Winnie Lin', desc: 'Laravel blade snippets and syntax highlight support', installed: true },
+      { id: 'wp', name: 'WordPress Snippets', author: 'tungvn', desc: 'WordPress hooks, filters, and WooCommerce autocomplete', installed: true },
+      { id: 'tailwind', name: 'Tailwind CSS IntelliSense', author: 'Tailwind Labs', desc: 'Intelligent Tailwind CSS tooling for VS Code', installed: true },
+      { id: 'gitlens', name: 'GitLens — Git supercharged', author: 'GitKraken', desc: 'Supercharge Git within VS Code', installed: true },
+      { id: 'prettier', name: 'Prettier - Code formatter', author: 'Esben Petersen', desc: 'Code formatter using prettier', installed: false }
+    ];
+
+    // Terminal State
+    let cmdHistory = [];
+    let cmdHistoryIdx = -1;
+
+    // ---------------------------------------------------------
+    // 2. FILE ICON HELPER
+    // ---------------------------------------------------------
+    function getFileMeta(path) {
+      if (FILES[path]) return FILES[path];
+      if (path.endsWith('.blade.php')) return { lang: 'Blade', icon: 'B', iconColor: '#ff2d20' };
+      if (path.endsWith('.php')) return { lang: 'PHP', icon: 'php', iconColor: '#a074c4' };
+      if (path.endsWith('.json')) return { lang: 'JSON', icon: '{}', iconColor: '#cbcb41' };
+      if (path.endsWith('.js')) return { lang: 'JavaScript', icon: 'JS', iconColor: '#f1e05a' };
+      if (path.endsWith('.md')) return { lang: 'Markdown', icon: 'M↓', iconColor: '#519aba' };
+      if (path.endsWith('.css')) return { lang: 'CSS', icon: '#', iconColor: '#42a5f5' };
+      if (path.endsWith('.html')) return { lang: 'HTML', icon: '<>', iconColor: '#e44d26' };
+      return { lang: 'Plain Text', icon: '📄', iconColor: '#cccccc' };
+    }
+
+    // ---------------------------------------------------------
+    // 3. TOP MENU BAR DROPDOWNS
+    // ---------------------------------------------------------
+    const TOP_MENUS = {
+      file: [
+        { label: 'New Text File', shortcut: 'Ctrl+N', action: () => createUntitledFile() },
+        { label: 'Open File...', shortcut: 'Ctrl+O', action: () => document.getElementById('native-file-opener').click() },
+        { divider: true },
+        { label: 'Save', shortcut: 'Ctrl+S', action: () => saveActiveFile() },
+        { label: 'Save All', shortcut: '', action: () => saveAllFiles() },
+        { divider: true },
+        { label: 'Close Editor', shortcut: 'Ctrl+W', action: () => activeFile && closeTab(activeFile) },
+        { label: 'Reset Workspace Files', shortcut: '', action: () => resetWorkspaceFiles() }
+      ],
+      edit: [
+        { label: 'Undo', shortcut: 'Ctrl+Z', action: () => document.execCommand('undo') },
+        { label: 'Redo', shortcut: 'Ctrl+Y', action: () => document.execCommand('redo') },
+        { divider: true },
+        { label: 'Cut', shortcut: 'Ctrl+X', action: () => document.execCommand('cut') },
+        { label: 'Copy', shortcut: 'Ctrl+C', action: () => copyCurrentFileContent() },
+        { divider: true },
+        { label: 'Find in File', shortcut: 'Ctrl+F', action: () => toggleFindWidget(true) },
+        { label: 'Find in Files', shortcut: 'Ctrl+Shift+F', action: () => switchActivity('search') }
+      ],
+      selection: [
+        { label: 'Select All', shortcut: 'Ctrl+A', action: () => selectAllCode() },
+        { label: 'Copy Line Up', shortcut: 'Shift+Alt+Up', action: () => showToast('Line duplicated') }
+      ],
+      view: [
+        { label: 'Command Palette...', shortcut: 'Ctrl+Shift+P', action: () => openCommandPalette('>') },
+        { divider: true },
+        { label: 'Explorer', shortcut: 'Ctrl+Shift+E', action: () => switchActivity('explorer') },
+        { label: 'Search', shortcut: 'Ctrl+Shift+F', action: () => switchActivity('search') },
+        { label: 'Source Control', shortcut: 'Ctrl+Shift+G', action: () => switchActivity('git') },
+        { label: 'Run and Debug', shortcut: 'Ctrl+Shift+D', action: () => switchActivity('debug') },
+        { label: 'Extensions', shortcut: 'Ctrl+Shift+X', action: () => switchActivity('extensions') },
+        { divider: true },
+        { label: 'Toggle Primary Side Bar', shortcut: 'Ctrl+B', action: () => toggleSidebar() },
+        { label: 'Toggle Secondary Side Bar (AI)', shortcut: '', action: () => toggleSecondarySidebar() },
+        { label: 'Toggle Panel / Terminal', shortcut: 'Ctrl+J', action: () => toggleBottomPanel() },
+        { divider: true },
+        { label: 'Zoom In', shortcut: 'Ctrl+=', action: () => changeFontSize(1) },
+        { label: 'Zoom Out', shortcut: 'Ctrl+-', action: () => changeFontSize(-1) },
+        { label: 'Reset Zoom', shortcut: '', action: () => resetFontSize() }
+      ],
+      go: [
+        { label: 'Back', shortcut: 'Alt+Left', action: () => navigateHistory(-1) },
+        { label: 'Forward', shortcut: 'Alt+Right', action: () => navigateHistory(1) },
+        { divider: true },
+        { label: 'Go to File...', shortcut: 'Ctrl+P', action: () => openCommandPalette('') }
+      ],
+      run: [
+        { label: 'Run Portfolio Live Preview', shortcut: 'F5', action: () => togglePreviewModal(true) },
+        { label: 'Start Laravel Dev Server', shortcut: '', action: () => { toggleBottomPanel(true); switchPanelTab('terminal'); runTerminalCmd('php artisan serve'); } }
+      ],
+      terminal: [
+        { label: 'New Terminal', shortcut: 'Ctrl+Shift+`', action: () => createNewTerminalInstance() },
+        { label: 'Run Build Task (artisan serve)', shortcut: '', action: () => { toggleBottomPanel(true); switchPanelTab('terminal'); runTerminalCmd('php artisan serve'); } },
+        { label: 'Clear Terminal', shortcut: '', action: () => runTerminalCmd('clear') }
+      ],
+      help: [
+        { label: 'Welcome Guide (README.md)', shortcut: '', action: () => openFile('README.md') },
+        { label: 'Keyboard Shortcuts Reference', shortcut: '', action: () => showToast('Shortcuts: Ctrl+P (Files), Ctrl+F (Find), Ctrl+B (Sidebar), Ctrl+J (Terminal), F5 (Preview)') },
+        { divider: true },
+        { label: 'About MD.RAKIB HASAN', shortcut: '', action: () => { openFile('src/about.php'); togglePreviewModal(true); } }
+      ]
+    };
+
+    let openMenuName = null;
+    function toggleTopMenu(name, btnEl) {
+      const dropdown = document.getElementById('top-menu-dropdown');
+      if (openMenuName === name && !dropdown.classList.contains('hidden')) {
+        closeTopMenu();
+        return;
+      }
+      openMenuName = name;
+      const rect = btnEl.getBoundingClientRect();
+      dropdown.style.left = `${rect.left}px`;
+      dropdown.innerHTML = '';
+
+      TOP_MENUS[name].forEach(item => {
+        if (item.divider) {
+          const hr = document.createElement('div');
+          hr.className = 'border-t border-[#3c3c3c] my-1';
+          dropdown.appendChild(hr);
+          return;
+        }
+        const row = document.createElement('button');
+        row.className = 'w-full px-3 py-1.5 text-left vsc-menu-item flex items-center justify-between';
+        row.onclick = () => {
+          closeTopMenu();
+          item.action();
+        };
+        row.innerHTML = `<span>${item.label}</span><span class="text-[#858585] text-[11px] ml-4">${item.shortcut}</span>`;
+        dropdown.appendChild(row);
+      });
+
+      dropdown.classList.remove('hidden');
+    }
+
+    function closeTopMenu() {
+      document.getElementById('top-menu-dropdown').classList.add('hidden');
+      openMenuName = null;
+    }
+
+    // ---------------------------------------------------------
+    // 4. EXPLORER TREE & FILE CREATION
+    // ---------------------------------------------------------
+    function renderExplorerTree() {
+      const container = document.getElementById('explorer-file-tree');
+      container.innerHTML = '';
+
+      // Build folder structure from FILES & customFolders
+      const folders = new Set(customFolders);
+      Object.keys(FILES).forEach(path => {
+        const parts = path.split('/');
+        for (let i = 1; i < parts.length; i++) {
+          folders.add(parts.slice(0, i).join('/'));
+        }
+      });
+
+      const sortedFolders = Array.from(folders).sort();
+      const renderedFiles = new Set();
+
+      sortedFolders.forEach(folderPath => {
+        const depth = folderPath.split('/').length - 1;
+        const folderName = folderPath.split('/').pop();
+        const isCollapsed = collapsedFolders.has(folderPath);
+
+        // Hide subfolder if parent is collapsed
+        const parentPath = folderPath.split('/').slice(0, -1).join('/');
+        if (parentPath && collapsedFolders.has(parentPath)) return;
+
+        const folderRow = document.createElement('div');
+        folderRow.style.paddingLeft = `${14 + depth * 12}px`;
+        folderRow.className = 'flex items-center gap-1.5 pr-2 py-[3px] vsc-hover cursor-pointer text-[#cccccc]';
+        folderRow.onclick = () => {
+          if (collapsedFolders.has(folderPath)) collapsedFolders.delete(folderPath);
+          else collapsedFolders.add(folderPath);
+          renderExplorerTree();
+        };
+        folderRow.innerHTML = `
+          <svg class="w-3.5 h-3.5 text-[#858585] transition-transform ${isCollapsed ? '' : 'rotate-90'} shrink-0" viewBox="0 0 16 16" fill="currentColor"><path d="M6 4l4 4-4 4V4z"/></svg>
+          <svg class="w-4 h-4 text-[#dcb67a] shrink-0" viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 2A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 14.5 4H7.71l-1.5-1.5A1.5 1.5 0 0 0 5.15 2H1.5z"/></svg>
+          <span class="truncate">${folderName}</span>
+        `;
+        container.appendChild(folderRow);
+
+        if (!isCollapsed) {
+          Object.keys(FILES).sort().forEach(filePath => {
+            const fileDir = filePath.includes('/') ? filePath.split('/').slice(0, -1).join('/') : '';
+            if (fileDir === folderPath) {
+              renderedFiles.add(filePath);
+              container.appendChild(createFileTreeNode(filePath, depth + 1));
+            }
+          });
+        } else {
+          Object.keys(FILES).forEach(filePath => {
+            if (filePath.startsWith(folderPath + '/')) renderedFiles.add(filePath);
+          });
+        }
+      });
+
+      // Root files
+      Object.keys(FILES).sort().forEach(filePath => {
+        if (!filePath.includes('/') && !renderedFiles.has(filePath)) {
+          container.appendChild(createFileTreeNode(filePath, 0));
+        }
+      });
+    }
+
+    function createFileTreeNode(filePath, depth) {
+      const meta = getFileMeta(filePath);
+      const fileName = filePath.split('/').pop();
+      const isCurrent = filePath === activeFile;
+      const isDirty = dirtyFiles.has(filePath);
+
+      const row = document.createElement('div');
+      row.style.paddingLeft = `${22 + depth * 12}px`;
+      row.className = `flex items-center justify-between pr-2 py-[3px] vsc-hover cursor-pointer ${isCurrent ? 'bg-[#37373d] text-white' : 'text-[#cccccc]'}`;
+      row.onclick = () => openFile(filePath);
+      row.innerHTML = `
+        <div class="flex items-center gap-2 min-w-0">
+          <span style="color:${meta.iconColor}" class="font-bold text-[11px] w-4 text-center shrink-0">${meta.icon}</span>
+          <span class="truncate">${fileName}</span>
+        </div>
+        ${isDirty ? '<span class="text-[#e2c08d] text-[10px] font-bold">M</span>' : ''}
+      `;
+      return row;
+    }
+
+    let pendingCreateType = 'file';
+    function triggerInlineCreate(type) {
+      pendingCreateType = type;
+      const box = document.getElementById('inline-creator-box');
+      const input = document.getElementById('inline-creator-input');
+      const icon = document.getElementById('inline-creator-icon');
+      icon.textContent = type === 'folder' ? '📁' : '📄';
+      input.placeholder = type === 'folder' ? 'folder-name' : 'src/newfile.php';
+      input.value = '';
+      box.classList.remove('hidden');
+      input.focus();
+    }
+
+    document.getElementById('inline-creator-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('inline-creator-box').classList.add('hidden');
+      } else if (e.key === 'Enter') {
+        const val = e.target.value.trim().replace(/^\/+/, '');
+        document.getElementById('inline-creator-box').classList.add('hidden');
+        if (!val) return;
+        if (pendingCreateType === 'folder') {
+          customFolders.add(val);
+          renderExplorerTree();
+          showToast(`Created folder '${val}'`);
+        } else {
+          const meta = getFileMeta(val);
+          FILES[val] = {
+            ...meta,
+            content: val.endsWith('.php') ? `<?php\n// Created by visitor in MD.RAKIB HASAN's workspace\n` : `// ${val}\n`
+          };
+          dirtyFiles.add(val);
+          updateGitUI();
+          renderExplorerTree();
+          openFile(val);
+        }
+      }
+    });
+
+    function collapseAllFolders() {
+      customFolders.forEach(f => collapsedFolders.add(f));
+      Object.keys(FILES).forEach(p => {
+        if (p.includes('/')) collapsedFolders.add(p.split('/')[0]);
+      });
+      renderExplorerTree();
+    }
+
+    function createUntitledFile() {
+      let idx = 1;
+      while (FILES[`Untitled-${idx}.php`]) idx++;
+      const name = `Untitled-${idx}.php`;
+      FILES[name] = {
+        lang: 'PHP',
+        icon: 'php',
+        iconColor: '#a074c4',
+        content: `<?php\n// Untitled scratchpad — MD.RAKIB HASAN Workspace\n`
+      };
+      dirtyFiles.add(name);
+      updateGitUI();
+      renderExplorerTree();
+      openFile(name);
+    }
+
+    function handleNativeFileOpen(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const meta = getFileMeta(file.name);
+        FILES[file.name] = { ...meta, content: e.target.result };
+        renderExplorerTree();
+        openFile(file.name);
+        showToast(`Opened local file: ${file.name}`);
+      };
+      reader.readAsText(file);
+    }
+
+    // ---------------------------------------------------------
+    // 5. SYNTAX HIGHLIGHTER, TABS, BREADCRUMBS & EDITOR
+    // ---------------------------------------------------------
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlightLine(line, lang) {
+      let escaped = escapeHtml(line);
+      if (!escaped.trim()) return '&nbsp;';
+
+      if (escaped.trim().startsWith('//') || escaped.trim().startsWith('#') || escaped.trim().startsWith('*') || escaped.trim().startsWith('/*')) {
+        return applyFindHighlight(`<span class="tok-comment">${escaped}</span>`);
+      }
+
+      let out = escaped;
+      if (lang === 'JSON') {
+        out = escaped
+          .replace(/(".*?")(\s*:)/g, '<span class="tok-property">$1</span>$2')
+          .replace(/:\s*(".*?")/g, ': <span class="tok-string">$1</span>')
+          .replace(/\b(true|false|null)\b/g, '<span class="tok-keyword">$1</span>');
+      } else {
+        out = escaped
+          .replace(/(&lt;\?php|\?&gt;)/g, '<span class="tok-keyword">$1</span>')
+          .replace(/(@extends|@section|@endsection)/g, '<span class="tok-control">$1</span>')
+          .replace(/('.*?'|".*?")/g, '<span class="tok-string">$1</span>')
+          .replace(/\b(namespace|use|class|public|private|protected|function|return|string|bool|true|false|const|let|var|export|default|new)\b/g, '<span class="tok-keyword">$1</span>')
+          .replace(/(\$[a-zA-Z_][a-zA-Z0-9_]*)/g, '<span class="tok-variable">$1</span>')
+          .replace(/\b(RakibHasan|getSummary|isAvailableForHire|getFeaturedProjects)\b/g, '<span class="tok-class">$1</span>');
+      }
+      return applyFindHighlight(out);
+    }
+
+    function applyFindHighlight(html) {
+      if (!findQuery) return html;
+      const safeQ = findQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return html.replace(new RegExp(`(${safeQ})(?![^<]*>)`, 'gi'), '<mark class="find-match">$1</mark>');
+    }
+
+    function renderTabs() {
+      const container = document.getElementById('tabs-container');
+      container.innerHTML = '';
+
+      openTabs.forEach(filePath => {
+        const meta = getFileMeta(filePath);
+        const fileName = filePath.split('/').pop();
+        const isActive = filePath === activeFile;
+        const isDirty = dirtyFiles.has(filePath);
+
+        const tab = document.createElement('div');
+        tab.className = `editor-tab h-full px-3 flex items-center gap-2 cursor-pointer text-[13px] shrink-0 ${isActive ? 'active' : ''} ${isDirty ? 'dirty' : ''}`;
+        tab.onclick = () => openFile(filePath);
+        tab.onauxclick = (e) => { if (e.button === 1) closeTab(filePath); };
+
+        tab.innerHTML = `
+          <span style="color:${meta.iconColor}" class="font-bold text-[11px]">${meta.icon}</span>
+          <span>${fileName}</span>
+          <button onclick="event.stopPropagation(); closeTab('${filePath}')" class="close-btn w-4 h-4 flex items-center justify-center text-[13px] leading-none ml-1 text-[#cccccc]" title="Close (Ctrl+W)">${isDirty ? '●' : '×'}</button>
+        `;
+        container.appendChild(tab);
+      });
+    }
+
+    function renderBreadcrumbs() {
+      const bar = document.getElementById('breadcrumb-bar');
+      if (!activeFile || !FILES[activeFile]) {
+        bar.innerHTML = '<span class="text-[#858585]">No file open</span>';
+        return;
+      }
+      const parts = ['rakib-hasan-portfolio', ...activeFile.split('/')];
+      bar.innerHTML = parts.map((part, idx) => {
+        const isLast = idx === parts.length - 1;
+        return `<span onclick="openCommandPalette('')" class="${isLast ? 'text-[#cccccc]' : 'hover:text-white cursor-pointer'}">${part}</span>${!isLast ? '<span class="text-[#6e7681]">›</span>' : ''}`;
+      }).join('');
+    }
+
+    function renderEditor(jumpToLine = null) {
+      const container = document.getElementById('code-editor-container');
+      const minimap = document.getElementById('minimap-lines');
+      const file = FILES[activeFile];
+
+      if (!file) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-[#858585] gap-3 p-6">
+            <svg class="w-16 h-16 text-[#2b2b2b]" viewBox="0 0 24 24" fill="currentColor"><path d="M17.583 2.003a1.5 1.5 0 0 0-1.016.395L8.21 9.974 4.55 7.213a1 1 0 0 0-1.272.075l-1.12 1.016a1 1 0 0 0-.004 1.477L5.2 12l-3.046 2.219a1 1 0 0 0 .004 1.477l1.12 1.016a1 1 0 0 0 1.272.075l3.66-2.761 8.357 7.576a1.5 1.5 0 0 0 1.653.26l3.383-1.622A1.5 1.5 0 0 0 22.5 18.89V5.11a1.5 1.5 0 0 0-.897-1.35l-3.383-1.622a1.5 1.5 0 0 0-.637-.135z"/></svg>
+            <div class="text-sm">Select a file from Explorer or press <kbd class="bg-[#2b2b2b] px-1.5 py-0.5 rounded text-[#cccccc]">Ctrl+P</kbd></div>
+          </div>`;
+        minimap.innerHTML = '';
+        renderOutline();
+        return;
+      }
+
+      if (jumpToLine !== null) activeLineIndex = jumpToLine;
+      const lines = file.content.split('\n');
+      document.title = `${activeFile.split('/').pop()} — rakib-hasan-portfolio — Visual Studio Code`;
+      document.getElementById('status-lang').textContent = file.lang;
+
+      container.innerHTML = '';
+      minimap.innerHTML = '';
+
+      lines.forEach((lineText, idx) => {
+        const lineRow = document.createElement('div');
+        lineRow.id = `editor-line-${idx}`;
+        lineRow.className = `code-line ${idx === activeLineIndex ? 'active-line' : ''}`;
+        lineRow.onclick = () => {
+          activeLineIndex = idx;
+          document.querySelectorAll('#code-editor-container .code-line').forEach((el, i) => {
+            el.classList.toggle('active-line', i === idx);
+          });
+          const sel = window.getSelection();
+          const col = sel && sel.anchorOffset ? sel.anchorOffset + 1 : 1;
+          document.getElementById('status-cursor').textContent = `Ln ${idx + 1}, Col ${col}`;
+        };
+
+        const numDiv = document.createElement('div');
+        numDiv.className = 'line-num';
+        numDiv.textContent = idx + 1;
+
+        const codeDiv = document.createElement('div');
+        codeDiv.className = 'code-content';
+        codeDiv.contentEditable = 'true';
+        codeDiv.spellcheck = false;
+        codeDiv.innerHTML = highlightLine(lineText, file.lang);
+
+        codeDiv.addEventListener('input', () => {
+          const updatedLines = FILES[activeFile].content.split('\n');
+          updatedLines[idx] = codeDiv.innerText.replace(/\u00a0/g, ' ');
+          FILES[activeFile].content = updatedLines.join('\n');
+          dirtyFiles.add(activeFile);
+          renderTabs();
+          renderExplorerTree();
+          updateGitUI();
+          validateWorkspaceProblems();
+        });
+
+        lineRow.appendChild(numDiv);
+        lineRow.appendChild(codeDiv);
+        container.appendChild(lineRow);
+
+        // Minimap Bar
+        const miniBar = document.createElement('div');
+        const widthPct = Math.min(100, Math.max(8, lineText.trim().length * 1.4));
+        miniBar.style.width = `${widthPct}%`;
+        miniBar.style.height = '2px';
+        miniBar.style.backgroundColor = lineText.includes('RAKIB') || lineText.includes('Laravel') ? '#569cd6' : '#6e7681';
+        miniBar.style.opacity = lineText.trim() ? '0.55' : '0';
+        minimap.appendChild(miniBar);
+      });
+
+      if (jumpToLine !== null) {
+        const target = document.getElementById(`editor-line-${jumpToLine}`);
+        if (target) target.scrollIntoView({ block: 'center' });
+      }
+
+      renderOutline();
+      if (isSplitOpen) renderSplitEditor(splitFile);
+    }
+
+    function openFile(filePath, pushHistory = true, jumpToLine = null) {
+      if (!FILES[filePath]) return;
+      if (!openTabs.includes(filePath)) openTabs.push(filePath);
+      activeFile = filePath;
+      if (jumpToLine === null) activeLineIndex = 0;
+
+      if (pushHistory && navHistory[navIndex] !== filePath) {
+        navHistory = navHistory.slice(0, navIndex + 1);
+        navHistory.push(filePath);
+        navIndex = navHistory.length - 1;
+      }
+
+      renderTabs();
+      renderBreadcrumbs();
+      renderExplorerTree();
+      renderEditor(jumpToLine);
+    }
+
+    function closeTab(filePath) {
+      const idx = openTabs.indexOf(filePath);
+      if (idx === -1) return;
+      openTabs.splice(idx, 1);
+      if (activeFile === filePath) {
+        activeFile = openTabs[idx] || openTabs[idx - 1] || null;
+      }
+      renderTabs();
+      renderBreadcrumbs();
+      renderExplorerTree();
+      renderEditor();
+    }
+
+    function navigateHistory(dir) {
+      const next = navIndex + dir;
+      if (next >= 0 && next < navHistory.length) {
+        navIndex = next;
+        openFile(navHistory[navIndex], false);
+      }
+    }
+
+    function saveActiveFile() {
+      if (!activeFile) return;
+      dirtyFiles.delete(activeFile);
+      renderTabs();
+      renderExplorerTree();
+      updateGitUI();
+      showToast(`Saved ${activeFile}`);
+    }
+
+    function saveAllFiles() {
+      dirtyFiles.clear();
+      renderTabs();
+      renderExplorerTree();
+      updateGitUI();
+      showToast('Saved all open editors');
+    }
+
+    function resetWorkspaceFiles() {
+      FILES = JSON.parse(JSON.stringify(DEFAULT_FILES));
+      dirtyFiles.clear();
+      openTabs = ['src/about.php', 'src/skills.json', 'src/projects.js', 'resources/views/contact.blade.php'];
+      openFile('src/about.php');
+      updateGitUI();
+      validateWorkspaceProblems();
+      showToast('Workspace restored to default files');
+    }
+
+    // Split Editor Right
+    function toggleSplitEditor(force = null) {
+      const pane = document.getElementById('secondary-editor-pane');
+      isSplitOpen = force !== null ? force : pane.classList.contains('hidden');
+      pane.classList.toggle('hidden', !isSplitOpen);
+      pane.classList.toggle('flex', isSplitOpen);
+
+      if (isSplitOpen) {
+        const selector = document.getElementById('split-file-selector');
+        selector.innerHTML = Object.keys(FILES).map(f => `<option value="${f}" ${f === splitFile ? 'selected' : ''}>${f}</option>`).join('');
+        renderSplitEditor(splitFile);
+      }
+    }
+
+    function renderSplitEditor(filePath) {
+      splitFile = filePath;
+      const container = document.getElementById('split-code-container');
+      const file = FILES[filePath];
+      if (!file) return;
+      container.innerHTML = file.content.split('\n').map((line, idx) => `
+        <div class="code-line">
+          <div class="line-num">${idx + 1}</div>
+          <div class="code-content">${highlightLine(line, file.lang)}</div>
+        </div>
+      `).join('');
+    }
+
+    // Minimap Click Scroll
+    function scrollFromMinimap(e) {
+      const minimap = document.getElementById('minimap');
+      const editor = document.getElementById('code-editor-container');
+      const rect = minimap.getBoundingClientRect();
+      const ratio = (e.clientY - rect.top) / rect.height;
+      editor.scrollTop = ratio * (editor.scrollHeight - editor.clientHeight);
+    }
+
+    // In-Editor Find Widget (Ctrl+F)
+    function toggleFindWidget(force = null) {
+      const widget = document.getElementById('editor-find-widget');
+      const input = document.getElementById('editor-find-input');
+      const show = force !== null ? force : widget.classList.contains('hidden');
+      widget.classList.toggle('hidden', !show);
+      if (show) {
+        input.focus();
+        input.select();
+      } else {
+        findQuery = '';
+        renderEditor();
+      }
+    }
+
+    function runEditorFind(val) {
+      findQuery = val.trim();
+      const countEl = document.getElementById('editor-find-count');
+      if (!findQuery || !activeFile) {
+        countEl.textContent = 'No results';
+        renderEditor();
+        return;
+      }
+      const matches = FILES[activeFile].content.match(new RegExp(findQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'));
+      countEl.textContent = matches ? `${matches.length} found` : 'No results';
+      renderEditor();
+    }
+
+    // ---------------------------------------------------------
+    // 6. OUTLINE, TIMELINE, SEARCH, GIT, DEBUG & EXTENSIONS
+    // ---------------------------------------------------------
+    function renderOutline() {
+      const box = document.getElementById('outline-body');
+      if (!activeFile || !FILES[activeFile]) {
+        box.innerHTML = '<div class="text-[#858585]">No symbols</div>';
+        return;
+      }
+      const lines = FILES[activeFile].content.split('\n');
+      const symbols = [];
+      lines.forEach((line, idx) => {
+        const m = line.match(/(class\s+\w+|function\s+\w+|public\s+string\s+\$\w+|"[\w_]+":|@section\(['"][^'"]+['"])/);
+        if (m) symbols.push({ label: m[0].replace(/[:(]/g, ''), line: idx });
+      });
+      box.innerHTML = symbols.length
+        ? symbols.map(s => `<div onclick="renderEditor(${s.line})" class="cursor-pointer hover:underline truncate">◈ ${escapeHtml(s.label)} <span class="text-[#6e7681]">:${s.line + 1}</span></div>`).join('')
+        : '<div class="text-[#858585]">No symbols in file</div>';
+    }
+
+    function performSidebarSearch(query) {
+      const list = document.getElementById('search-results-list');
+      const summary = document.getElementById('search-summary');
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        summary.textContent = "Type to search across Rakib's portfolio";
+        list.innerHTML = '';
+        return;
+      }
+      let count = 0;
+      let html = '';
+      Object.entries(FILES).forEach(([path, file]) => {
+        file.content.split('\n').forEach((line, idx) => {
+          if (line.toLowerCase().includes(q)) {
+            count++;
+            html += `
+              <div onclick="openFile('${path}', true, ${idx})" class="p-1.5 rounded bg-[#222222] vsc-hover cursor-pointer">
+                <div class="text-[#9cdcfe] font-semibold text-[11px]">${path} <span class="text-[#858585]">:${idx + 1}</span></div>
+                <div class="text-[#cccccc] truncate font-code text-[11px]">${escapeHtml(line.trim())}</div>
+              </div>`;
+          }
+        });
+      });
+      summary.textContent = `${count} result${count === 1 ? '' : 's'} in workspace`;
+      list.innerHTML = html || '<div class="text-[#858585]">No matching lines found.</div>';
+    }
+
+    function updateGitUI() {
+      const badge = document.getElementById('git-badge-count');
+      const countLabel = document.getElementById('git-changes-count');
+      const changesList = document.getElementById('git-changes-list');
+      const historyList = document.getElementById('git-history-list');
+      const timelineBody = document.getElementById('timeline-body');
+
+      const modified = Array.from(dirtyFiles);
+      badge.textContent = modified.length;
+      badge.classList.toggle('hidden', modified.length === 0);
+      countLabel.textContent = modified.length;
+
+      changesList.innerHTML = modified.length
+        ? modified.map(f => `
+            <div onclick="openFile('${f}')" class="flex items-center justify-between px-1.5 py-1 rounded vsc-hover cursor-pointer">
+              <span class="truncate">${f}</span>
+              <span class="text-[#e2c08d] font-bold text-[11px]">M</span>
+            </div>`).join('')
+        : '<div class="text-[#858585] text-[11.5px]">Working tree clean</div>';
+
+      historyList.innerHTML = gitCommits.map(c => `
+        <div class="border-l-2 border-[#0078d4] pl-2">
+          <div class="text-[#cccccc]">${escapeHtml(c.msg)}</div>
+          <div class="text-[10.5px] text-[#777]">${c.hash} • ${c.author} • ${c.time}</div>
+        </div>`).join('');
+
+      timelineBody.innerHTML = gitCommits.map(c => `<div>• ${escapeHtml(c.msg)} (${c.time})</div>`).join('');
+    }
+
+    function commitChanges() {
+      const input = document.getElementById('git-commit-msg');
+      const msg = input.value.trim() || 'update: portfolio workspace changes';
+      const hash = Math.random().toString(16).substring(2, 9);
+      gitCommits.unshift({ hash, msg, author: 'MD.RAKIB HASAN', time: 'Just now' });
+      dirtyFiles.clear();
+      input.value = '';
+      renderTabs();
+      renderExplorerTree();
+      updateGitUI();
+      showToast(`Committed (${hash}): "${msg}"`);
+    }
+
+    function runDebugConfig() {
+      const cfg = document.getElementById('debug-config-select').value;
+      if (cfg === 'preview') {
+        togglePreviewModal(true);
+      } else {
+        toggleBottomPanel(true);
+        switchPanelTab('terminal');
+        runTerminalCmd('php artisan serve');
+      }
+    }
+
+    function renderExtensions(filter = '') {
+      const list = document.getElementById('extensions-list');
+      const q = filter.toLowerCase();
+      list.innerHTML = EXTENSIONS.filter(e => e.name.toLowerCase().includes(q) || e.desc.toLowerCase().includes(q)).map(ext => `
+        <div class="p-2.5 rounded bg-[#222222] border border-[#2f2f2f]">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-white">${ext.name}</span>
+            <button onclick="toggleExtensionInstall('${ext.id}')" class="px-2 py-0.5 rounded text-[10.5px] font-medium ${ext.installed ? 'bg-[#2d2d2d] text-[#cccccc] hover:bg-[#3c3c3c]' : 'bg-[#0078d4] text-white hover:bg-[#026ec1]'}">
+              ${ext.installed ? 'Uninstall' : 'Install'}
+            </button>
+          </div>
+          <div class="text-[11px] text-[#858585] mt-0.5">${ext.author}</div>
+          <div class="text-[11px] text-[#aaaaaa] mt-1">${ext.desc}</div>
+        </div>
+      `).join('');
+    }
+
+    function toggleExtensionInstall(id) {
+      const ext = EXTENSIONS.find(e => e.id === id);
+      if (!ext) return;
+      ext.installed = !ext.installed;
+      renderExtensions();
+      showToast(`${ext.installed ? 'Installed' : 'Uninstalled'} ${ext.name}`);
+    }
+
+    // Dynamic JSON validation for PROBLEMS panel
+    function validateWorkspaceProblems() {
+      const badge = document.getElementById('problems-badge');
+      const statusErr = document.getElementById('status-errors');
+      const view = document.getElementById('pview-problems');
+      let errors = [];
+
+      if (FILES['src/skills.json']) {
+        try {
+          JSON.parse(FILES['src/skills.json'].content);
+        } catch (err) {
+          errors.push({ file: 'src/skills.json', msg: err.message });
+        }
+      }
+
+      badge.textContent = errors.length;
+      statusErr.textContent = `⊗ ${errors.length}`;
+      view.innerHTML = errors.length
+        ? errors.map(e => `<div onclick="openFile('${e.file}')" class="text-[#f48771] cursor-pointer hover:underline">⊗ [${e.file}] SyntaxError: ${escapeHtml(e.msg)}</div>`).join('')
+        : 'No problems have been detected in the workspace.';
+    }
+
+    // ---------------------------------------------------------
+    // 7. INTERACTIVE TERMINAL, DEBUG CONSOLE & AI ASSISTANT
+    // ---------------------------------------------------------
+    const terminalInput = document.getElementById('terminal-input');
+    const terminalHistory = document.getElementById('terminal-history');
+
+    terminalInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const cmd = terminalInput.value.trim();
+        if (cmd) {
+          cmdHistory.push(cmd);
+          cmdHistoryIdx = cmdHistory.length;
+        }
+        terminalInput.value = '';
+        runTerminalCmd(cmd);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (cmdHistoryIdx > 0) {
+          cmdHistoryIdx--;
+          terminalInput.value = cmdHistory[cmdHistoryIdx];
+        }
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (cmdHistoryIdx < cmdHistory.length - 1) {
+          cmdHistoryIdx++;
+          terminalInput.value = cmdHistory[cmdHistoryIdx];
+        } else {
+          cmdHistoryIdx = cmdHistory.length;
+          terminalInput.value = '';
+        }
+      } else if (e.key === 'Tab') {
+        e.preventDefault();
+        const val = terminalInput.value.trim();
+        const candidates = ['help', 'whoami', 'about', 'skills', 'projects', 'contact', 'ls', 'cat src/about.php', 'php artisan serve', 'composer --version', 'npm run dev', 'git status', 'git log', 'preview', 'clear'];
+        const match = candidates.find(c => c.startsWith(val));
+        if (match) terminalInput.value = match;
+      }
+    });
+
+    function appendTerminalLine(html) {
+      const div = document.createElement('div');
+      div.innerHTML = html;
+      terminalHistory.appendChild(div);
+      const scrollBody = document.getElementById('panel-scroll-body');
+      scrollBody.scrollTop = scrollBody.scrollHeight;
+    }
+
+    function runTerminalCmd(rawCmd) {
+      if (!rawCmd) return;
+      const promptText = document.getElementById('terminal-prompt-label').textContent;
+      appendTerminalLine(`<span class="text-[#4ec9b0]">${escapeHtml(promptText)}</span> <span class="text-white">${escapeHtml(rawCmd)}</span>`);
+
+      const lower = rawCmd.toLowerCase();
+      if (lower === 'clear' || lower === 'cls') {
+        terminalHistory.innerHTML = '';
+        return;
+      }
+
+      if (lower === 'ls' || lower === 'dir') {
+        appendTerminalLine(`<span class="text-[#9cdcfe]">${Object.keys(FILES).join('   ')}</span>`);
+        return;
+      }
+
+      if (lower.startsWith('cat ')) {
+        const target = rawCmd.slice(4).trim();
+        if (FILES[target]) {
+          appendTerminalLine(`<pre class="text-[#ce9178] whitespace-pre-wrap my-1">${escapeHtml(FILES[target].content)}</pre>`);
+        } else {
+          appendTerminalLine(`<span class="text-[#f48771]">cat: ${escapeHtml(target)}: No such file</span>`);
+        }
+        return;
+      }
+
+      if (lower.startsWith('open ')) {
+        const target = rawCmd.slice(5).trim();
+        if (FILES[target]) {
+          openFile(target);
+          appendTerminalLine(`Opened <span class="text-[#9cdcfe]">${escapeHtml(target)}</span> in editor.`);
+        } else {
+          appendTerminalLine(`<span class="text-[#f48771]">File not found: ${escapeHtml(target)}</span>`);
+        }
+        return;
+      }
+
+      if (lower.startsWith('echo ')) {
+        appendTerminalLine(escapeHtml(rawCmd.slice(5)));
+        return;
+      }
+
+      const staticCommands = {
+        help: `<span class="text-[#9cdcfe]">Commands:</span> whoami, about, skills, projects, contact, ls, cat &lt;file&gt;, open &lt;file&gt;, php artisan serve, composer --version, npm run dev, git status, git log, date, preview, clear`,
+        whoami: `<span class="text-[#dcdcaa] font-semibold">MD.RAKIB HASAN</span> — Web Developer (WordPress &amp; Laravel Specialist)`,
+        about: `MD.RAKIB HASAN | Location: Bazra Kanchi Bari, Sundarganj, Gaibandha, Bangladesh | Web: https://rakibhasandc27.blogspot.com/`,
+        skills: `<span class="text-[#3794ff]">WordPress:</span> Custom Themes, Plugins, WooCommerce, Elementor, Speed Optimization | <span class="text-[#ff2d20]">Laravel:</span> REST APIs, Eloquent ORM, Blade, Livewire, MySQL | <span class="text-[#f1e05a]">Core:</span> PHP, JS, HTML5, CSS3, Tailwind, Git`,
+        projects: `1. Laravel Enterprise CRM &amp; Inventory | 2. Custom WordPress &amp; WooCommerce Store | 3. Tech Blog (rakibhasandc27.blogspot.com)`,
+        contact: `Email: <span class="text-[#9cdcfe]">mdrakibasfyia@gmail.com</span> | Phone: <span class="text-[#4ec9b0]">01518935652</span> | Web: https://rakibhasandc27.blogspot.com/`,
+        'composer --version': `Composer version 2.7.9 2024-09-04 — PHP 8.3.12`,
+        'npm run dev': `<span class="text-[#4ec9b0]">VITE v5.4.8 ready in 240 ms</span> — Tailwind CSS compiled successfully.`,
+        'git status': `On branch ${document.getElementById('status-branch').textContent.replace('*', '')} — ${dirtyFiles.size} modified file(s).`,
+        'git log': gitCommits.map(c => `<span class="text-[#e2c08d]">${c.hash}</span> ${escapeHtml(c.msg)} (${c.time})`).join('<br/>'),
+        date: new Date().toString()
+      };
+
+      if (lower === 'php artisan serve' || lower === 'preview') {
+        appendTerminalLine(`<span class="text-[#4ec9b0]">INFO</span>  Server running on [http://127.0.0.1:8000]. Opening Live Portfolio Preview...`);
+        togglePreviewModal(true);
+        return;
+      }
+
+      if (staticCommands[lower]) {
+        appendTerminalLine(staticCommands[lower]);
+      } else {
+        appendTerminalLine(`<span class="text-[#f48771]">'${escapeHtml(rawCmd)}' is not recognized. Type 'help' for available commands.</span>`);
+      }
+    }
+
+    function changeTerminalShell(shell) {
+      const label = document.getElementById('terminal-prompt-label');
+      if (shell === 'bash') label.textContent = 'rakib@gaibandha:~/rakib-hasan-portfolio$';
+      else if (shell === 'php') label.textContent = 'php >';
+      else label.textContent = 'PS C:\\Users\\Rakib\\rakib-hasan-portfolio>';
+      terminalInput.focus();
+    }
+
+    function createNewTerminalInstance() {
+      toggleBottomPanel(true);
+      switchPanelTab('terminal');
+      appendTerminalLine(`<div class="border-t border-[#333] my-1 pt-1 text-[#858585]">--- New Terminal Session Started ---</div>`);
+      terminalInput.focus();
+    }
+
+    function evalDebugExpr(inputEl) {
+      const expr = inputEl.value.trim();
+      if (!expr) return;
+      const box = document.getElementById('debug-console-history');
+      let result;
+      try {
+        result = String(eval(expr));
+      } catch (e) {
+        result = `Error: ${e.message}`;
+      }
+      box.innerHTML += `<div class="text-white mt-1">&gt; ${escapeHtml(expr)}</div><div class="text-[#4ec9b0]">${escapeHtml(result)}</div>`;
+      inputEl.value = '';
+    }
+
+    // Secondary Sidebar AI Chat
+    function toggleSecondarySidebar(force = null) {
+      const sb = document.getElementById('secondary-sidebar');
+      if (force === true) { sb.classList.remove('hidden'); sb.classList.add('flex'); }
+      else if (force === false) { sb.classList.add('hidden'); sb.classList.remove('flex'); }
+      else {
+        sb.classList.toggle('hidden');
+        sb.classList.toggle('flex');
+      }
+    }
+
+    function sendAiInput() {
+      const input = document.getElementById('ai-chat-input');
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = '';
+      askAiAssistant(q);
+    }
+
+    function askAiAssistant(question) {
+      const box = document.getElementById('ai-chat-messages');
+      box.innerHTML += `<div class="p-2 rounded bg-[#0078d4]/20 border border-[#0078d4]/40 text-white ml-4">${escapeHtml(question)}</div>`;
+      const q = question.toLowerCase();
+      let reply = `<strong>MD.RAKIB HASAN</strong> is a Web Developer specializing in <strong>WordPress</strong> &amp; <strong>Laravel</strong> from Gaibandha, Bangladesh. You can reach him at <code>mdrakibasfyia@gmail.com</code> or <code>01518935652</code>.`;
+      if (q.includes('skill') || q.includes('stack')) {
+        reply = `Rakib specializes in <strong>WordPress</strong> (Custom Themes, Plugin Development, WooCommerce, Elementor, Speed Optimization) and <strong>Laravel</strong> (REST APIs, Eloquent ORM, Blade, Livewire, MySQL), plus PHP, JavaScript, HTML5, CSS3, Tailwind CSS, and Git/GitHub.`;
+      } else if (q.includes('contact') || q.includes('email') || q.includes('phone')) {
+        reply = `• <strong>Email:</strong> mdrakibasfyia@gmail.com<br/>• <strong>Phone:</strong> 01518935652<br/>• <strong>Website:</strong> https://rakibhasandc27.blogspot.com/`;
+      } else if (q.includes('location') || q.includes('address') || q.includes('where')) {
+        reply = `MD.RAKIB HASAN is based in <strong>Bazra Kanchi Bari, Sundarganj, Gaibandha, Bangladesh</strong>.`;
+      }
+      box.innerHTML += `<div class="p-2.5 rounded bg-[#222222] border border-[#2f2f2f] text-[#cccccc] mr-2">${reply}</div>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // ---------------------------------------------------------
+    // 8. COMMAND PALETTE, THEMES, SIDEBAR & PANEL TOGGLES
+    // ---------------------------------------------------------
+    function getPaletteCommands() {
+      const fileItems = Object.keys(FILES).map(f => ({
+        label: f,
+        desc: `Open file (${getFileMeta(f).lang})`,
+        action: () => openFile(f)
+      }));
+      const cmdItems = [
+        { label: '>Portfolio: Open Live Preview', desc: 'F5', action: () => togglePreviewModal(true) },
+        { label: '>File: New Text File', desc: 'Ctrl+N', action: () => createUntitledFile() },
+        { label: '>File: Save', desc: 'Ctrl+S', action: () => saveActiveFile() },
+        { label: '>View: Split Editor Right', desc: 'Ctrl+\\', action: () => toggleSplitEditor() },
+        { label: '>View: Toggle Terminal', desc: 'Ctrl+J', action: () => toggleBottomPanel() },
+        { label: '>View: Toggle Primary Side Bar', desc: 'Ctrl+B', action: () => toggleSidebar() },
+        { label: '>View: Toggle AI Assistant Side Bar', desc: '', action: () => toggleSecondarySidebar() },
+        { label: '>Preferences: Color Theme — Dark Modern', desc: '', action: () => setTheme('dark-modern') },
+        { label: '>Preferences: Color Theme — GitHub Dark', desc: '', action: () => setTheme('github') },
+        { label: '>Preferences: Color Theme — Monokai Pro', desc: '', action: () => setTheme('monokai') },
+        { label: '>Preferences: Color Theme — Dracula', desc: '', action: () => setTheme('dracula') }
+      ];
+      return [...fileItems, ...cmdItems];
+    }
+
+    let paletteFiltered = [];
+    let paletteSelectedIndex = 0;
+
+    function openCommandPalette(prefix = '') {
+      const backdrop = document.getElementById('command-palette-backdrop');
+      const input = document.getElementById('palette-input');
+      backdrop.classList.remove('hidden');
+      input.value = prefix;
+      filterPalette(prefix);
+      setTimeout(() => input.focus(), 20);
+    }
+
+    function closeCommandPalette() {
+      document.getElementById('command-palette-backdrop').classList.add('hidden');
+    }
+
+    function filterPalette(query) {
+      const q = query.toLowerCase();
+      paletteFiltered = getPaletteCommands().filter(item =>
+        item.label.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q)
+      );
+      paletteSelectedIndex = 0;
+      renderPaletteList();
+    }
+
+    function renderPaletteList() {
+      const list = document.getElementById('palette-list');
+      list.innerHTML = paletteFiltered.map((item, i) => `
+        <div onclick="executePaletteItem(${i})" class="px-3 py-1.5 flex items-center justify-between cursor-pointer ${i === paletteSelectedIndex ? 'bg-[#04395e] text-white' : 'text-[#cccccc] hover:bg-[#2a2d2e]'}">
+          <span class="font-code text-[12.5px]">${escapeHtml(item.label)}</span>
+          <span class="text-[#858585] text-[11px]">${escapeHtml(item.desc)}</span>
+        </div>
+      `).join('');
+    }
+
+    function handlePaletteKey(e) {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        paletteSelectedIndex = (paletteSelectedIndex + 1) % Math.max(1, paletteFiltered.length);
+        renderPaletteList();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        paletteSelectedIndex = (paletteSelectedIndex - 1 + paletteFiltered.length) % Math.max(1, paletteFiltered.length);
+        renderPaletteList();
+      } else if (e.key === 'Enter' && paletteFiltered[paletteSelectedIndex]) {
+        e.preventDefault();
+        executePaletteItem(paletteSelectedIndex);
+      }
+    }
+
+    function executePaletteItem(idx) {
+      const item = paletteFiltered[idx];
+      closeCommandPalette();
+      if (item) item.action();
+    }
+
+    function switchActivity(viewName) {
+      const sidebar = document.getElementById('primary-sidebar');
+      const targetBtn = document.getElementById(`act-${viewName}`);
+      const alreadyActive = targetBtn.classList.contains('active') && !sidebar.classList.contains('hidden');
+
+      if (alreadyActive) {
+        sidebar.classList.add('hidden');
+        return;
+      }
+      sidebar.classList.remove('hidden');
+      document.querySelectorAll('.activity-item').forEach(b => b.classList.remove('active'));
+      targetBtn.classList.add('active');
+
+      ['explorer', 'search', 'git', 'debug', 'extensions'].forEach(v => {
+        const panel = document.getElementById(`view-${v}`);
+        if (panel) {
+          panel.classList.toggle('hidden', v !== viewName);
+          panel.classList.toggle('flex', v === viewName);
+        }
+      });
+
+      if (viewName === 'search') setTimeout(() => document.getElementById('sidebar-search-input').focus(), 40);
+      if (viewName === 'extensions') renderExtensions();
+    }
+
+    function toggleSidebar() {
+      document.getElementById('primary-sidebar').classList.toggle('hidden');
+    }
+
+    function toggleFolder(bodyId, chevronId) {
+      document.getElementById(bodyId).classList.toggle('hidden');
+      document.getElementById(chevronId).classList.toggle('rotate-90');
+    }
+
+    function toggleBottomPanel(force = null) {
+      const panel = document.getElementById('bottom-panel');
+      if (force === true) panel.classList.remove('hidden');
+      else if (force === false) panel.classList.add('hidden');
+      else panel.classList.toggle('hidden');
+    }
+
+    function toggleMaximizePanel() {
+      const panel = document.getElementById('bottom-panel');
+      panel.style.height = panel.style.height === '420px' ? '185px' : '420px';
+    }
+
+    function switchPanelTab(tabName) {
+      ['problems', 'output', 'debug', 'terminal', 'ports'].forEach(t => {
+        const btn = document.getElementById(`ptab-${t}`);
+        const view = document.getElementById(`pview-${t}`);
+        if (btn) {
+          btn.classList.toggle('text-white', t === tabName);
+          btn.classList.toggle('text-[#858585]', t !== tabName);
+          btn.classList.toggle('border-[#0078d4]', t === tabName);
+          btn.classList.toggle('border-transparent', t !== tabName);
+        }
+        if (view) view.classList.toggle('hidden', t !== tabName);
+      });
+    }
+
+    function togglePreviewModal(force = null) {
+      const modal = document.getElementById('preview-modal');
+      if (force === true) modal.classList.remove('hidden');
+      else if (force === false) modal.classList.add('hidden');
+      else modal.classList.toggle('hidden');
+    }
+
+    // Theme & Editor Preferences
+    function setTheme(themeName) {
+      document.body.classList.remove('theme-monokai', 'theme-github', 'theme-dracula');
+      if (themeName !== 'dark-modern') document.body.classList.add(`theme-${themeName}`);
+      showToast(`Color Theme changed to ${themeName}`);
+    }
+
+    let currentFontSize = 13.5;
+    function changeFontSize(delta) {
+      currentFontSize = Math.max(11, Math.min(20, currentFontSize + delta));
+      document.documentElement.style.setProperty('--editor-font-size', `${currentFontSize}px`);
+    }
+    function resetFontSize() {
+      currentFontSize = 13.5;
+      document.documentElement.style.setProperty('--editor-font-size', '13.5px');
+    }
+    function toggleWordWrap() {
+      document.querySelectorAll('.code-area').forEach(el => el.classList.toggle('word-wrap'));
+      showToast('Toggled Editor Word Wrap');
+    }
+    function toggleMinimap() {
+      document.getElementById('minimap').classList.toggle('lg:block');
+    }
+    function toggleLineEnding() {
+      const el = document.getElementById('status-eol');
+      el.textContent = el.textContent === 'LF' ? 'CRLF' : 'LF';
+    }
+    function switchBranchPrompt() {
+      const el = document.getElementById('status-branch');
+      const next = el.textContent.startsWith('main') ? 'dev*' : 'main*';
+      el.textContent = next;
+      document.getElementById('git-branch-label').textContent = next.replace('*', '');
+      showToast(`Switched to branch '${next.replace('*', '')}'`);
+    }
+
+    // Popovers & Utilities
+    function togglePopover(id, e) {
+      e.stopPropagation();
+      const target = document.getElementById(id);
+      const wasHidden = target.classList.contains('hidden');
+      closePopovers();
+      if (wasHidden) target.classList.remove('hidden');
+    }
+    function closePopovers() {
+      document.getElementById('account-popover').classList.add('hidden');
+      document.getElementById('settings-popover').classList.add('hidden');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('vscode-toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    function copyText(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(msg);
+    }
+
+    function copyCurrentFileContent() {
+      if (activeFile && FILES[activeFile]) {
+        copyText(FILES[activeFile].content, `Copied ${activeFile} to clipboard!`);
+      }
+    }
+
+    function selectAllCode() {
+      const container = document.getElementById('code-editor-container');
+      const range = document.createRange();
+      range.selectNodeContents(container);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    }
+
+    // Resizers
+    (function initResizers() {
+      const sbResizer = document.getElementById('sidebar-resizer');
+      const sidebar = document.getElementById('primary-sidebar');
+      const pnlResizer = document.getElementById('panel-resizer');
+      const panel = document.getElementById('bottom-panel');
+      let dragSB = false, dragPnl = false;
+
+      sbResizer.addEventListener('mousedown', () => { dragSB = true; sbResizer.classList.add('dragging'); });
+      pnlResizer.addEventListener('mousedown', () => { dragPnl = true; pnlResizer.classList.add('dragging'); });
+
+      window.addEventListener('mousemove', (e) => {
+        if (dragSB) sidebar.style.width = `${Math.max(180, Math.min(460, e.clientX - 48))}px`;
+        if (dragPnl) panel.style.height = `${Math.max(36, Math.min(520, window.innerHeight - e.clientY - 22))}px`;
+      });
+
+      window.addEventListener('mouseup', () => {
+        dragSB = false; dragPnl = false;
+        sbResizer.classList.remove('dragging');
+        pnlResizer.classList.remove('dragging');
+      });
+    })();
+
+    // Close menus/popovers on outside click
+    window.addEventListener('click', (e) => {
+      if (!e.target.closest('#top-menubar') && !e.target.closest('#top-menu-dropdown')) closeTopMenu();
+      closePopovers();
+    });
+
+    // Global Keyboard Shortcuts
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'p') {
+        e.preventDefault(); openCommandPalette('>');
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'p') {
+        e.preventDefault(); openCommandPalette('');
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
+        e.preventDefault(); toggleFindWidget(true);
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault(); saveActiveFile();
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
+        e.preventDefault(); toggleSidebar();
+      } else if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'j' || e.key === '`')) {
+        e.preventDefault(); toggleBottomPanel();
+      } else if (e.key === 'F5') {
+        e.preventDefault(); togglePreviewModal(true);
+      } else if (e.key === 'Escape') {
+        closeCommandPalette();
+        closeTopMenu();
+        closePopovers();
+        toggleFindWidget(false);
+        togglePreviewModal(false);
+      }
+    });
+
+    // Boot Workbench
+    renderExplorerTree();
+    renderTabs();
+    renderBreadcrumbs();
+    renderEditor();
+    updateGitUI();
+    renderExtensions();
+  </script>
+</body>
+</html>
