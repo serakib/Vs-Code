@@ -1,4 +1,4 @@
-# Build the Vite app and publish only its production output to GitHub Pages.
+# Build the Monaco-powered Vite workspace and publish its production output to GitHub Pages.
 name: Deploy static content to Pages
 
 on:
