@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { gsap } from 'gsap';
 const $=s=>document.querySelector(s);
 const $=s=>[...document.querySelectorAll(s)];
+const $=s=>[...document.querySelectorAll(s)];
 const state={file:'welcome',tabs:['welcome'],repos:[],profile:null,score:0};
 const pages={
 welcome:['Welcome','welcome','<section class="welcome"><div class="mark">&lt;<b>/</b>&gt;</div><small>PERSONAL DIGITAL WORKSPACE</small><h1>Welcome to<br><span>serakib’s workspace.</span></h1><p>A place to explore websites, projects, experiments and the things being built on the web.</p><div class="welcome-grid"><div><h3>Start exploring</h3><button data-open="introduction">↵　Open personal introduction</button><button data-open="websites">↵　Explore websites</button><button data-open="repositories">↵　Browse GitHub projects</button></div><div><h3>Workspace shortcuts</h3><button data-action="palette">⌘　Command Palette</button><button data-action="terminal">⌘　Toggle Terminal</button><button data-action="game">✦　Play a tiny game</button></div></div><p class="muted">●　Built to explore · Always evolving</p></section>'],
