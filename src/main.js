@@ -105,3 +105,6 @@ document.querySelector('#panel header').insertAdjacentHTML('beforeend','<button 
 document.querySelector('#maximize-panel').addEventListener('click',()=>{layoutState.panelMax=!layoutState.panelMax;syncLayout();});
 document.querySelector('#side-content').addEventListener('contextmenu',e=>{if(e.target.closest('[data-file]')||e.target.closest('[data-folder]'))return;e.preventDefault();layoutMenu.style.left=e.clientX+'px';layoutMenu.style.top=e.clientY+'px';layoutMenu.classList.remove('hidden');});
 syncLayout();
+
+// Layout control follow-up: secondary sidebar close and correct right-side ordering.
+secondary.querySelector('[data-layout="secondary-close"]').addEventListener('click',()=>{layoutState.secondary=false;syncLayout();});
