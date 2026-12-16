@@ -44,3 +44,64 @@ $('#title-search').onclick=()=>palette(true);$('#split').onclick=()=>run('split'
 $('#side-resize').onpointerdown=e=>resize(e,'side');$('#panel-resize').onpointerdown=e=>resize(e,'panel');
 document.addEventListener('keydown',e=>{const m=e.ctrlKey||e.metaKey;if(m&&e.key.toLowerCase()==='s'){e.preventDefault();save();}if(m&&e.key.toLowerCase()==='p'){e.preventDefault();palette(true);}if(m&&e.shiftKey&&e.key.toLowerCase()==='p'){e.preventDefault();palette(false);}if(m&&e.key.toLowerCase()==='b')$('#sidebar').classList.toggle('hidden');if(m&&e.keyCode===192)$('#panel').classList.toggle('hidden');if(e.key==='Escape'){$('#palette-overlay').classList.add('hidden');$('#context-menu').classList.add('hidden');}});}
 load();render();
+
+// --- Custom Layout controls inspired by the VS Code workbench ---
+const layoutState={secondary:false,sideRight:false,activityPosition:'default',activityHidden:false,panelPosition:'bottom',panelAlign:'center',panelMax:false,zen:false,centered:false,minimap:true,breadcrumbs:true,density:'default',menuOpen:false};
+const layoutMenu=document.createElement('div');layoutMenu.id='layout-menu';layoutMenu.className='layout-menu hidden';
+layoutMenu.innerHTML='<div class="layout-menu-title">Customize Layout</div><div class="layout-menu-grid"><button data-layout="primary">Primary Side Bar</button><button data-layout="secondary">Secondary Side Bar</button><button data-layout="panel">Panel</button><button data-layout="activity">Activity Bar</button></div><div class="layout-menu-title">Layout</div><button data-layout="zen">Zen Mode</button><button data-layout="centered">Centered Layout</button><button data-layout="fullscreen">Full Screen</button><div class="layout-menu-title">Editor</div><button data-layout="minimap">Toggle Minimap</button><button data-layout="breadcrumbs">Toggle Breadcrumbs</button><div class="layout-menu-title">Layout Density</div><button data-layout="density">Switch Default / Compact</button><div class="layout-menu-title">Panel Position</div><div class="layout-menu-grid"><button data-layout="panel-bottom">Bottom</button><button data-layout="panel-left">Left</button><button data-layout="panel-right">Right</button><button data-layout="panel-top">Top</button></div>';
+document.body.append(layoutMenu);
+const secondary=document.createElement('aside');secondary.id='secondary-sidebar';secondary.className='hidden';secondary.innerHTML='<div class="side-heading">SECONDARY SIDE BAR <button data-layout="secondary-close">×</button></div><div class="secondary-content"><div class="side-section">OPEN EDITORS</div><div id="secondary-open-editors"></div><div class="side-section">WORKSPACE</div><p class="side-copy">A second view alongside the primary sidebar.</p></div>';
+document.querySelector('.workbench').append(secondary);
+const layoutButton=document.createElement('button');layoutButton.id='layout-button';layoutButton.title='Customize Layout';layoutButton.textContent='▦';document.querySelector('.titlebar').append(layoutButton);
+const layoutCssClass=(name,on)=>document.body.classList.toggle(name,on);
+function syncLayout(){
+ const wb=document.querySelector('.workbench'),side=document.querySelector('#sidebar'),act=document.querySelector('.activity'),panel=document.querySelector('#panel'),host=document.querySelector('main');
+ side.style.order=layoutState.sideRight?'4':'0';act.style.order=layoutState.sideRight?'5':'0';
+ secondary.classList.toggle('hidden',!layoutState.secondary);
+ secondary.style.order=layoutState.sideRight?'0':'3';
+ layoutCssClass('side-right',layoutState.sideRight);
+ layoutCssClass('activity-hidden',layoutState.activityHidden);
+ layoutCssClass('activity-top',layoutState.activityPosition==='top');
+ layoutCssClass('activity-bottom',layoutState.activityPosition==='bottom');
+ layoutCssClass('panel-left',layoutState.panelPosition==='left');
+ layoutCssClass('panel-right',layoutState.panelPosition==='right');
+ layoutCssClass('panel-top',layoutState.panelPosition==='top');
+ layoutCssClass('panel-maximized',layoutState.panelMax);
+ layoutCssClass('zen-mode',layoutState.zen);
+ layoutCssClass('centered-layout',layoutState.centered);
+ layoutCssClass('compact-layout',layoutState.density==='compact');
+ layoutCssClass('hide-minimap',!layoutState.minimap);
+ document.querySelector('#crumb').classList.toggle('hidden',!layoutState.breadcrumbs);
+ document.querySelector('#secondary-open-editors').innerHTML=S.open.map(p=>'<button class="tree-row" data-secondary-file="'+esc(p)+'">'+esc(p.split('/').pop())+'</button>').join('');
+}
+function setPanelPosition(pos){layoutState.panelPosition=pos;const panel=document.querySelector('#panel');panel.style.order=pos==='top'?'0':pos==='bottom'?'3':'2';syncLayout();}
+function toggleLayoutMenu(){layoutMenu.classList.toggle('hidden');}
+layoutButton.addEventListener('click',e=>{e.stopPropagation();toggleLayoutMenu();});
+layoutMenu.addEventListener('click',e=>{
+ const b=e.target.closest('[data-layout]');if(!b)return;const a=b.dataset.layout;
+ if(a==='primary'){layoutState.sideRight=!layoutState.sideRight;}
+ if(a==='secondary'){layoutState.secondary=!layoutState.secondary;}
+ if(a==='secondary-close'){layoutState.secondary=false;}
+ if(a==='panel')document.querySelector('#panel').classList.toggle('hidden');
+ if(a==='activity')layoutState.activityHidden=!layoutState.activityHidden;
+ if(a==='zen'){layoutState.zen=!layoutState.zen;}
+ if(a==='centered'){layoutState.centered=!layoutState.centered;}
+ if(a==='fullscreen'){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();}
+ if(a==='minimap'){layoutState.minimap=!layoutState.minimap;}
+ if(a==='breadcrumbs'){layoutState.breadcrumbs=!layoutState.breadcrumbs;}
+ if(a==='density'){layoutState.density=layoutState.density==='default'?'compact':'default';}
+ if(a.startsWith('panel-'))setPanelPosition(a.slice(6));
+ syncLayout();layoutMenu.classList.add('hidden');
+});
+document.addEventListener('click',e=>{if(!e.target.closest('#layout-menu')&&!e.target.closest('#layout-button'))layoutMenu.classList.add('hidden');const f=e.target.closest('[data-secondary-file]');if(f)open(f.dataset.secondaryFile);});
+document.querySelectorAll('.menu button').forEach(btn=>btn.addEventListener('click',()=>{
+ const label=btn.textContent.trim();
+ if(label==='View'){layoutMenu.classList.toggle('hidden');}
+ else if(label==='Terminal'){document.querySelector('#panel').classList.remove('hidden');}
+ else if(label==='File'){palette(false);}
+ else if(label==='Edit'||label==='Selection'||label==='Go'||label==='Run'||label==='Help'){palette(false);}
+}));
+document.querySelector('#panel header').insertAdjacentHTML('beforeend','<button id="maximize-panel" title="Maximize Panel">⌃</button>');
+document.querySelector('#maximize-panel').addEventListener('click',()=>{layoutState.panelMax=!layoutState.panelMax;syncLayout();});
+document.querySelector('#side-content').addEventListener('contextmenu',e=>{if(e.target.closest('[data-file]')||e.target.closest('[data-folder]'))return;e.preventDefault();layoutMenu.style.left=e.clientX+'px';layoutMenu.style.top=e.clientY+'px';layoutMenu.classList.remove('hidden');});
+syncLayout();
