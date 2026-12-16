@@ -125,3 +125,47 @@ footer .status-left{margin-right:auto}
  .menu button{padding:3px 5px;font-size:11px}
  .command-center{width:38vw}
 }
+
+
+/* Functional layout customization controls */
+#layout-button{margin-left:auto!important;width:38px;height:30px;font-size:17px!important;color:#ddd!important}
+.layout-menu{position:fixed;z-index:60;right:12px;top:38px;width:260px;padding:7px;background:#252526;border:1px solid #454545;box-shadow:0 8px 24px #0009;color:#ccc}
+.layout-menu-title{padding:9px 9px 5px;color:#999;font-size:10px;letter-spacing:.7px;text-transform:uppercase}
+.layout-menu>button,.layout-menu-grid button{border:0;background:transparent;color:#ddd;text-align:left;padding:7px 9px;font-size:12px}
+.layout-menu>button{display:block;width:100%}
+.layout-menu button:hover{background:#094771}
+.layout-menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+#secondary-sidebar{width:240px;min-width:170px;flex:none;background:#252526;border-left:1px solid #111;overflow:auto;order:3}
+#secondary-sidebar .side-heading{display:flex;justify-content:space-between}
+#secondary-sidebar .side-heading button{border:0;background:none;color:#aaa;font-size:18px}
+#secondary-open-editors .tree-row{padding-left:14px}
+.activity-hidden .activity{display:none!important}
+.activity-top .workbench{flex-wrap:wrap}
+.activity-top .activity{width:100%;height:42px;flex-direction:row;order:0}
+.activity-top .activity button{height:42px;width:45px;border-left:0;border-bottom:2px solid transparent}
+.activity-top .activity button.active{border-bottom-color:#fff}
+.activity-bottom .activity{width:100%;height:42px;flex-direction:row;order:6}
+.activity-bottom .activity button{height:42px;width:45px;border-left:0;border-top:2px solid transparent}
+.activity-bottom .activity button.active{border-top-color:#fff}
+.panel-left main,.panel-right main{flex-direction:row;flex-wrap:wrap}
+.panel-left #editor-host,.panel-right #editor-host{min-width:0;flex:1}
+.panel-left #panel,.panel-right #panel{width:260px;height:auto;min-height:0;flex:0 0 260px}
+.panel-left #panel{order:0;border-top:0;border-right:1px solid #333}
+.panel-right #panel{order:4;border-top:0;border-left:1px solid #333}
+.panel-left #panel-resize,.panel-right #panel-resize{display:none}
+.panel-top main{flex-direction:column}
+.panel-top #panel{order:0}
+.panel-top #editor-tabs{order:1}
+.panel-maximized #panel{height:calc(100% - 22px)!important;min-height:calc(100% - 22px)!important;flex:1}
+.panel-maximized #editor-host{display:none}
+.zen-mode .titlebar,.zen-mode .activity,.zen-mode #sidebar,.zen-mode #secondary-sidebar,.zen-mode .editor-tabs,.zen-mode #crumb,.zen-mode #panel, .zen-mode footer{display:none!important}
+.zen-mode main{width:100%;height:100%}
+.zen-mode #editor-host{height:100vh}
+.centered-layout #editor-host{justify-content:center}
+.centered-layout .monaco{max-width:1100px}
+.compact-layout .side-heading,.compact-layout .tree-row{height:20px}
+.compact-layout .editor-tabs,.compact-layout .tab{height:30px}
+.compact-layout #crumb{height:21px;padding-top:3px}
+.compact-layout #panel header{height:29px}
+.hide-minimap .monaco .minimap{display:none!important}
+@media(max-width:760px){#secondary-sidebar{position:absolute;z-index:10;right:0;top:35px;bottom:22px;box-shadow:-8px 0 20px #0008}.layout-menu{right:5px;top:37px}}
