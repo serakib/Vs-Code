@@ -169,3 +169,9 @@ footer .status-left{margin-right:auto}
 .compact-layout #panel header{height:29px}
 .hide-minimap .monaco .minimap{display:none!important}
 @media(max-width:760px){#secondary-sidebar{position:absolute;z-index:10;right:0;top:35px;bottom:22px;box-shadow:-8px 0 20px #0008}.layout-menu{right:5px;top:37px}}
+
+.side-right #sidebar{order:4!important}
+.side-right #side-resize{order:3!important}
+.side-right main{order:2!important}
+.side-right #secondary-sidebar{order:0!important}
+.side-right .activity{order:1!important}
